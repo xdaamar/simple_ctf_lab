@@ -1,0 +1,6 @@
+services:
+  hardening-lab:
+    build: .
+    container_name: lks-hardening-lab
+    stdin_open: true
+    tty: true

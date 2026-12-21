@@ -1,0 +1,8 @@
+# /etc/ssh/sshd_config (Simulasi LKS Hardening)
+Port 22
+Protocol 2
+PermitRootLogin yes
+PermitEmptyPasswords yes
+PasswordAuthentication yes
+X11Forwarding no
+UsePAM yes

@@ -1,0 +1,24 @@
+# Modul 3: Cryptography (LKS Kabupaten SMK)
+
+=== CRY-01 (50 pts): Warmup Encoding Berlapis ===
+Pesan terenkripsi:
+WVhGe2ViZzEzX3FuYV9vbmZyNjRfam5lemhjX3l4Zn0=
+Petunjuk: Decode Base64 terlebih dahulu, lalu gunakan ROT13!
+
+=== CRY-02 (100 pts): Single-Byte XOR ===
+Ciphertext (Hex):
+1611092122352805293b2e2f0538232e3f0538282f2e3f3c3528393f053f2027
+Petunjuk: Plaintext di-XOR dengan 1 byte key (0..255). Gunakan Python untuk mencoba semua kemungkinan (brute-force) dan cari yang berawalan "LKS{".
+
+=== CRY-03 (100 pts): Crack Password MD5 ===
+MD5 Hash:
+406aaac10e2a09a3de0269a6f88c4d67
+Petunjuk: Cari password yang cocok menggunakan file `wordlist.txt` di folder ini.
+Format flag: LKS{password_yang_ditemukan}
+
+=== CRY-04 (150 pts): Mini RSA ===
+Diketahui:
+n = 3233
+e = 17
+ciphertext = [2726, 597, 2680, 855, 2412, 1230, 1632, 119, 690, 1313, 281, 3179, 745, 119, 1313, 1830, 1516]
+Petunjuk: Faktorkan n menjadi p dan q, hitung phi = (p-1)*(q-1), cari d = pow(e, -1, phi), lalu dekripsi setiap angka dengan pow(c, d, n) dan ubah ke chr().

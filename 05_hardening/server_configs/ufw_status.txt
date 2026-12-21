@@ -1,0 +1,6 @@
+Status: inactive
+# Port terbuka terdeteksi dari ss -tulnp:
+# 0.0.0.0:21    vsftpd (FTP plaintext)
+# 0.0.0.0:22    sshd
+# 0.0.0.0:23    telnetd (Telnet plaintext!)
+# 0.0.0.0:80    nginx

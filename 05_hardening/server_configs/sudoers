@@ -1,0 +1,7 @@
+# /etc/sudoers (Simulasi LKS Hardening)
+Defaults env_reset
+root    ALL=(ALL:ALL) ALL
+%sudo   ALL=(ALL:ALL) ALL
+
+# Temuan mencurigakan ditambahkan oleh peserta sebelumnya:
+magang  ALL=(ALL) NOPASSWD: ALL

@@ -1,0 +1,8 @@
+# Cuplikan /etc/passwd & permission file sensitif:
+root:x:0:0:root:/root:/bin/bash
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+magang:x:1001:1001:Siswa Magang:/home/magang:/bin/bash
+backdoor_svc:x:0:0:Maintenance:/tmp:/bin/bash
+
+# ls -l /etc/shadow
+-rwxrwxrwx 1 root shadow 1248 Dec 20 08:00 /etc/shadow
