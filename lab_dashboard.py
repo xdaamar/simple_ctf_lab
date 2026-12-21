@@ -1,64 +1,163 @@
 import atexit
 import html
-import json
 import os
+import socket
 import subprocess
 import sys
+import time
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import check_flag
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-HOST = "127.0.0.1"
+HOST = "0.0.0.0"
 PORT = 8000
 
-# State proses engine yang dijalankan dari dashboard
+# Konfigurasi 5 engine lab independen (masing-masing punya IP & Port sendiri)
 ENGINES = {
     "web": {
         "proc": None,
-        "cmd": [sys.executable, os.path.join(BASE_DIR, "01_web_exploitation", "app.py")],
-        "url": "http://127.0.0.1:8080",
-        "label": "Web Exploitation Server (Port 8080)",
-    }
+        "script": os.path.join(BASE_DIR, "01_web_exploitation", "app.py"),
+        "host": "0.0.0.0",
+        "port": 8081,
+        "proto": "http",
+        "label": "Lab 1: Web Exploitation",
+        "kali_hint": "curl / sqlmap / browser -> http://{ip}:{port}",
+    },
+    "forensics": {
+        "proc": None,
+        "script": os.path.join(BASE_DIR, "02_forensics", "server.py"),
+        "host": "0.0.0.0",
+        "port": 8082,
+        "proto": "http",
+        "label": "Lab 2: Digital Forensics",
+        "kali_hint": "wget / curl -> http://{ip}:{port}/bukti_foto.png",
+    },
+    "crypto": {
+        "proc": None,
+        "script": os.path.join(BASE_DIR, "03_crypto", "server.py"),
+        "host": "0.0.0.0",
+        "port": 8083,
+        "proto": "tcp",
+        "label": "Lab 3: Cryptography (TCP)",
+        "kali_hint": "nc {ip} {port}",
+    },
+    "re": {
+        "proc": None,
+        "script": os.path.join(BASE_DIR, "04_re_misc", "server.py"),
+        "host": "0.0.0.0",
+        "port": 8084,
+        "proto": "http",
+        "label": "Lab 4: Reverse Engineering",
+        "kali_hint": "wget http://{ip}:{port}/vault_check.py",
+    },
+    "hardening": {
+        "proc": None,
+        "script": os.path.join(BASE_DIR, "05_hardening", "server.py"),
+        "host": "0.0.0.0",
+        "port": 8085,
+        "proto": "tcp",
+        "label": "Lab 5: Linux Hardening (TCP)",
+        "kali_hint": "nc {ip} {port}",
+    },
 }
 
 
-def is_web_running() -> bool:
-    proc = ENGINES["web"]["proc"]
+def get_host_ips() -> list[str]:
+    ips = []
+    try:
+        _, _, addr_list = socket.gethostbyname_ex(socket.gethostname())
+        for ip in addr_list:
+            if not ip.startswith("169.254.") and ip not in ips:
+                ips.append(ip)
+    except Exception:
+        pass
+    if "127.0.0.1" not in ips:
+        ips.append("127.0.0.1")
+    return ips
+
+
+def get_primary_kali_target() -> str:
+    ips = get_host_ips()
+    for ip in ips:
+        if ip.startswith("192.168.56."):
+            return ip
+    for ip in ips:
+        if ip != "127.0.0.1":
+            return ip
+    return "127.0.0.1"
+
+
+def is_engine_running(key: str) -> bool:
+    proc = ENGINES[key]["proc"]
     return proc is not None and proc.poll() is None
 
 
-def start_web_engine() -> tuple[bool, str]:
-    if is_web_running():
-        return True, "Web Exploitation Engine sudah berjalan di http://127.0.0.1:8080"
+def start_engine(key: str, bind_host: str | None = None, bind_port: int | None = None) -> tuple[bool, str]:
+    if key not in ENGINES:
+        return False, f"Engine '{key}' tidak ditemukan."
+    eng = ENGINES[key]
+    if is_engine_running(key):
+        return True, f"{eng['label']} sudah berjalan di {eng['host']}:{eng['port']}."
+
+    host = (bind_host or eng["host"]).strip() or "0.0.0.0"
+    try:
+        port = int(bind_port or eng["port"])
+        if not (1 <= port <= 65535):
+            raise ValueError("Port harus 1-65535")
+    except ValueError as e:
+        return False, f"Port tidak valid: {e}"
+
+    cmd = [sys.executable, eng["script"], "--host", host, "--port", str(port)]
     try:
         proc = subprocess.Popen(
-            ENGINES["web"]["cmd"],
+            cmd,
             cwd=BASE_DIR,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
         )
-        ENGINES["web"]["proc"] = proc
-        return True, "Web Exploitation Engine berhasil dijalankan di http://127.0.0.1:8080"
     except Exception as e:
-        return False, f"Gagal menjalankan Web Engine: {e}"
+        return False, f"Gagal menjalankan {eng['label']}: {e}"
+
+    probe_host = "127.0.0.1" if host == "0.0.0.0" else host
+    deadline = time.time() + 2.5
+    while time.time() < deadline:
+        if proc.poll() is not None:
+            _, err = proc.communicate(timeout=1)
+            return False, f"{eng['label']} gagal start di {host}:{port} -> {err.strip() or 'process exited'}"
+        try:
+            with socket.create_connection((probe_host, port), timeout=0.25):
+                eng["proc"] = proc
+                eng["host"] = host
+                eng["port"] = port
+                return True, f"{eng['label']} AKTIF di {host}:{port}"
+        except OSError:
+            time.sleep(0.1)
+
+    proc.terminate()
+    return False, f"{eng['label']} timeout saat membuka port {host}:{port}."
 
 
-def stop_web_engine() -> tuple[bool, str]:
-    proc = ENGINES["web"]["proc"]
+def stop_engine(key: str) -> tuple[bool, str]:
+    if key not in ENGINES:
+        return False, f"Engine '{key}' tidak ditemukan."
+    eng = ENGINES[key]
+    proc = eng["proc"]
     if proc is not None and proc.poll() is None:
         proc.terminate()
         try:
             proc.wait(timeout=3)
         except subprocess.TimeoutExpired:
             proc.kill()
-    ENGINES["web"]["proc"] = None
-    return True, "Web Exploitation Engine dihentikan."
+    eng["proc"] = None
+    return True, f"{eng['label']} dihentikan."
 
 
 def cleanup_engines():
-    stop_web_engine()
+    for k in list(ENGINES.keys()):
+        stop_engine(k)
 
 
 atexit.register(cleanup_engines)
@@ -89,71 +188,20 @@ def read_text(rel_path: str) -> str:
 
 
 CHALLENGE_BRIEFS = {
-    "WEB-01": {
-        "module": "web",
-        "brief": "Temukan cara masuk sebagai admin di form /login tanpa mengetahui password aslinya (SQL Injection).",
-        "link": "http://127.0.0.1:8080/login",
-    },
-    "WEB-02": {
-        "module": "web",
-        "brief": "Halaman /profile?id=1 menampilkan data siswa berdasarkan parameter ID. Cari data rahasia juri (IDOR).",
-        "link": "http://127.0.0.1:8080/profile?id=1",
-    },
-    "WEB-03": {
-        "module": "web",
-        "brief": "Viewer /view?file=pengumuman.txt membaca folder public_docs/. Baca file secret_flag.txt di folder induknya (Path Traversal).",
-        "link": "http://127.0.0.1:8080/view?file=pengumuman.txt",
-    },
-    "WEB-04": {
-        "module": "web",
-        "brief": "Periksa Cookie 'role' di halaman /panel lewat DevTools (F12), decode/encode Base64 menjadi 'admin'.",
-        "link": "http://127.0.0.1:8080/panel",
-    },
-    "FOR-01": {
-        "module": "forensics",
-        "brief": "Analisis metadata/strings pada file banner_lks.png untuk menemukan flag tersembunyi.",
-        "download": "/download?file=02_forensics/challenges/banner_lks.png",
-    },
-    "FOR-02": {
-        "module": "forensics",
-        "brief": "File bukti_foto.png ditempeli arsip ZIP di bagian belakang (file carving / binwalk / signature PK).",
-        "download": "/download?file=02_forensics/challenges/bukti_foto.png",
-    },
-    "FOR-03": {
-        "module": "forensics",
-        "brief": "Analisis file log auth_traffic.log untuk menemukan payload HTTP plaintext yang bocor.",
-        "download": "/download?file=02_forensics/challenges/auth_traffic.log",
-    },
-    "CRY-01": {
-        "module": "crypto",
-        "brief": "Decode pesan Base64 lalu geser hurufnya dengan ROT13 (cek detail soal di tab Cryptography).",
-    },
-    "CRY-02": {
-        "module": "crypto",
-        "brief": "Ciphertext hex di-XOR dengan 1 byte key (0..255). Brute-force dengan Python dan cari awalan 'LKS{'.",
-    },
-    "CRY-03": {
-        "module": "crypto",
-        "brief": "Crack hash MD5 menggunakan wordlist.txt, lalu format hasilnya menjadi LKS{password}.",
-    },
-    "CRY-04": {
-        "module": "crypto",
-        "brief": "Faktorkan n menjadi p dan q, hitung d = pow(e, -1, phi), lalu dekripsi array ciphertext RSA.",
-    },
-    "REV-01": {
-        "module": "re",
-        "brief": "Baca logika validasi pada fungsi check_serial_v2() di file vault_check.py.",
-        "download": "/download?file=04_re_misc/vault_check.py",
-    },
-    "REV-02": {
-        "module": "re",
-        "brief": "Balikkan operasi matematika di fungsi encode() pada decoder_mystery.py untuk memulihkan flag.",
-        "download": "/download?file=04_re_misc/decoder_mystery.py",
-    },
-    "HRD-01": {
-        "module": "hardening",
-        "brief": "Audit 5 file konfigurasi server Linux di tab Hardening dan jawab semua temuan celah keamanannya.",
-    },
+    "WEB-01": {"module": "web", "brief": "Temukan cara masuk sebagai admin di form /login tanpa mengetahui password aslinya (SQL Injection).", "path": "/login"},
+    "WEB-02": {"module": "web", "brief": "Halaman /profile?id=1 menampilkan data siswa berdasarkan parameter ID. Cari data rahasia juri (IDOR).", "path": "/profile?id=1"},
+    "WEB-03": {"module": "web", "brief": "Viewer /view?file=pengumuman.txt membaca folder public_docs/. Baca file secret_flag.txt di folder induknya (Path Traversal).", "path": "/view?file=pengumuman.txt"},
+    "WEB-04": {"module": "web", "brief": "Periksa Cookie 'role' di halaman /panel lewat DevTools (F12), decode/encode Base64 menjadi 'admin'.", "path": "/panel"},
+    "FOR-01": {"module": "forensics", "brief": "Analisis metadata/strings pada file banner_lks.png untuk menemukan flag tersembunyi.", "download": "/download?file=02_forensics/challenges/banner_lks.png"},
+    "FOR-02": {"module": "forensics", "brief": "File bukti_foto.png ditempeli arsip ZIP di bagian belakang (file carving / binwalk / signature PK).", "download": "/download?file=02_forensics/challenges/bukti_foto.png"},
+    "FOR-03": {"module": "forensics", "brief": "Analisis file log auth_traffic.log untuk menemukan payload HTTP plaintext yang bocor.", "download": "/download?file=02_forensics/challenges/auth_traffic.log"},
+    "CRY-01": {"module": "crypto", "brief": "Decode pesan Base64 lalu geser hurufnya dengan ROT13 (cek detail soal di tab Cryptography atau via nc)."},
+    "CRY-02": {"module": "crypto", "brief": "Ciphertext hex di-XOR dengan 1 byte key (0..255). Brute-force dengan Python dan cari awalan 'LKS{'."},
+    "CRY-03": {"module": "crypto", "brief": "Crack hash MD5 menggunakan wordlist.txt, lalu format hasilnya menjadi LKS{password}."},
+    "CRY-04": {"module": "crypto", "brief": "Faktorkan n menjadi p dan q, hitung d = pow(e, -1, phi), lalu dekripsi array ciphertext RSA."},
+    "REV-01": {"module": "re", "brief": "Baca logika validasi pada fungsi check_serial_v2() di file vault_check.py.", "download": "/download?file=04_re_misc/vault_check.py"},
+    "REV-02": {"module": "re", "brief": "Balikkan operasi matematika di fungsi encode() pada decoder_mystery.py untuk memulihkan flag.", "download": "/download?file=04_re_misc/decoder_mystery.py"},
+    "HRD-01": {"module": "hardening", "brief": "Audit 5 file konfigurasi server Linux di tab Hardening (atau via nc) dan jawab semua temuan celah keamanannya."},
 }
 
 
@@ -163,7 +211,8 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
     earned_pts = sum(check_flag.CHALLENGES[k][1] for k in solved if k in check_flag.CHALLENGES)
     pct = int((earned_pts / total_pts) * 100) if total_pts else 0
 
-    web_running = is_web_running()
+    host_ips = get_host_ips()
+    kali_ip_default = get_primary_kali_target()
     dk_status = docker_status()
 
     flash_html = ""
@@ -171,17 +220,55 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
         cls = "alert-ok" if flash_ok else "alert-err"
         flash_html = f'<div class="alert {cls}">{html.escape(flash_msg)}</div>'
 
+    def engine_bar(key: str) -> str:
+        eng = ENGINES[key]
+        running = is_engine_running(key)
+        status_badge = (
+            f'<span class="badge badge-ok">RUNNING ({html.escape(eng["host"])}:{eng["port"]})</span>'
+            if running
+            else '<span class="badge badge-off">STOPPED</span>'
+        )
+        target_ip = kali_ip_default if eng["host"] == "0.0.0.0" else eng["host"]
+        kali_cmd = eng["kali_hint"].format(ip=target_ip, port=eng["port"])
+        open_btn = ""
+        if running and eng["proto"] == "http":
+            browser_ip = "127.0.0.1" if eng["host"] == "0.0.0.0" else eng["host"]
+            open_btn = f'<a class="btn btn-sm" href="http://{browser_ip}:{eng["port"]}" target="_blank">Buka HTTP</a>'
+
+        ip_datalist = "".join(f'<option value="{ip}">' for ip in ["0.0.0.0"] + host_ips + ["127.0.0.2", "127.0.0.3", "127.0.0.4", "127.0.0.5"])
+
+        return f"""
+        <div class="engine-bar">
+          <div>
+            <div><strong>Engine:</strong> {status_badge}</div>
+            <div class="muted" style="margin-top:4px;">Kali Linux target: <code>{html.escape(kali_cmd)}</code></div>
+          </div>
+          <form method="POST" action="/engine" class="inline-form">
+            <input type="hidden" name="tab" value="{html.escape(active_tab)}">
+            <input type="hidden" name="key" value="{key}">
+            <input type="hidden" name="action" value="{'stop' if running else 'start'}">
+            <label class="muted">IP:</label>
+            <input name="host" list="ip-list-{key}" value="{html.escape(eng['host'])}" style="width:130px;" {'readonly' if running else ''}>
+            <datalist id="ip-list-{key}">{ip_datalist}</datalist>
+            <label class="muted">Port:</label>
+            <input name="port" type="number" value="{eng['port']}" style="width:82px;" {'readonly' if running else ''}>
+            <button type="submit" class="btn {'btn-danger' if running else 'btn-primary'} btn-sm">
+              {'Stop Engine' if running else 'Start Engine'}
+            </button>
+            {open_btn}
+          </form>
+        </div>"""
+
     def challenge_card(cid: str) -> str:
         title, pts, _ = check_flag.CHALLENGES[cid]
         meta = CHALLENGE_BRIEFS[cid]
         is_done = cid in solved
         badge = '<span class="badge badge-ok">SOLVED</span>' if is_done else '<span class="badge badge-todo">BELUM</span>'
         extra_links = ""
-        if "link" in meta:
-            if web_running:
-                extra_links += f'<a class="btn btn-sm" href="{meta["link"]}" target="_blank">Buka Soal</a> '
-            else:
-                extra_links += '<span class="muted">(Start Web Engine dulu)</span> '
+        if "path" in meta and is_engine_running("web"):
+            w_eng = ENGINES["web"]
+            b_ip = "127.0.0.1" if w_eng["host"] == "0.0.0.0" else w_eng["host"]
+            extra_links += f'<a class="btn btn-sm" href="http://{b_ip}:{w_eng["port"]}{meta["path"]}" target="_blank">Buka Soal</a> '
         if "download" in meta:
             extra_links += f'<a class="btn btn-sm" href="{meta["download"]}">Download File</a> '
 
@@ -205,7 +292,6 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
           <div class="chal-actions">{extra_links}{form_html}</div>
         </div>"""
 
-    # Kumpulkan kartu per modul
     web_cards = "".join(challenge_card(c) for c in ["WEB-01", "WEB-02", "WEB-03", "WEB-04"])
     for_cards = "".join(challenge_card(c) for c in ["FOR-01", "FOR-02", "FOR-03"])
     cry_cards = "".join(challenge_card(c) for c in ["CRY-01", "CRY-02", "CRY-03", "CRY-04"])
@@ -215,18 +301,13 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
     crypto_txt = html.escape(read_text("03_crypto/challenges.txt"))
     vault_py = html.escape(read_text("04_re_misc/vault_check.py"))
     decoder_py = html.escape(read_text("04_re_misc/decoder_mystery.py"))
-
     cfg_files = ["sshd_config", "sudoers", "crontab", "ufw_status.txt", "passwd_info.txt"]
     cfg_blocks = "".join(
         f"<details><summary>{cf}</summary><pre>{html.escape(read_text(f'05_hardening/server_configs/{cf}'))}</pre></details>"
         for cf in cfg_files
     )
 
-    web_status_badge = (
-        '<span class="badge badge-ok">RUNNING (:8080)</span>'
-        if web_running
-        else '<span class="badge badge-off">STOPPED</span>'
-    )
+    detected_ips_str = ", ".join(host_ips)
 
     page = f"""<!doctype html>
 <html lang="id">
@@ -236,7 +317,7 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
   <style>
     * {{ box-sizing: border-box; }}
     body {{ font-family: system-ui, -apple-system, sans-serif; background: #0b1120; color: #e2e8f0; margin: 0; padding: 24px; }}
-    .container {{ max-width: 1050px; margin: 0 auto; }}
+    .container {{ max-width: 1080px; margin: 0 auto; }}
     header {{ background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 20px; }}
     h1 {{ margin: 0 0 8px 0; color: #38bdf8; font-size: 1.5rem; }}
     h2 {{ color: #7dd3fc; margin-top: 0; font-size: 1.15rem; }}
@@ -250,15 +331,15 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
     .tab {{ padding: 8px 14px; border-radius: 8px; background: #1e293b; color: #cbd5e1; text-decoration: none; font-size: 0.9rem; border: 1px solid #334155; }}
     .tab.active {{ background: #0284c7; color: #fff; border-color: #38bdf8; font-weight: 600; }}
     .section {{ background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 20px; }}
-    .engine-bar {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: #0f172a; padding: 12px 16px; border-radius: 8px; border: 1px solid #334155; margin-bottom: 16px; }}
+    .engine-bar {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: #0f172a; padding: 12px 16px; border-radius: 8px; border: 1px solid #334155; margin-bottom: 14px; }}
     .chal-card {{ background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px; margin-bottom: 12px; }}
     .chal-card.done {{ border-color: #15803d; background: #052e1644; }}
     .chal-head {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }}
     .brief {{ margin: 6px 0 10px 0; color: #94a3b8; font-size: 0.92rem; }}
     .chal-actions {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
     .inline-form {{ display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }}
-    input {{ padding: 7px 10px; border-radius: 6px; border: 1px solid #475569; background: #020617; color: #f8fafc; font-size: 0.9rem; }}
-    .btn {{ display: inline-block; padding: 7px 12px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; text-decoration: none; cursor: pointer; font-size: 0.88rem; }}
+    input {{ padding: 6px 10px; border-radius: 6px; border: 1px solid #475569; background: #020617; color: #f8fafc; font-size: 0.88rem; }}
+    .btn {{ display: inline-block; padding: 7px 12px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; text-decoration: none; cursor: pointer; font-size: 0.86rem; }}
     .btn:hover {{ background: #334155; }}
     .btn-primary {{ background: #0284c7; border-color: #0284c7; color: #fff; font-weight: 600; }}
     .btn-primary:hover {{ background: #0369a1; }}
@@ -269,7 +350,7 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
     .badge-todo {{ background: #334155; color: #cbd5e1; }}
     .badge-off {{ background: #7f1d1d; color: #fecaca; }}
     .pts {{ color: #fbbf24; font-weight: 700; font-size: 0.85rem; margin-left: 6px; }}
-    .muted {{ color: #64748b; font-size: 0.85rem; }}
+    .muted {{ color: #94a3b8; font-size: 0.84rem; }}
     pre {{ background: #020617; padding: 12px; border-radius: 8px; overflow-x: auto; color: #a7f3d0; font-size: 0.85rem; border: 1px solid #1e293b; }}
     details {{ margin-bottom: 8px; }}
     summary {{ cursor: pointer; color: #7dd3fc; font-weight: 600; padding: 4px 0; }}
@@ -282,7 +363,10 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
 <div class="container">
   <header>
     <h1>LKS Cyber Security Kabupaten (SMK) — Lab Command Center</h1>
-    <div class="muted">Akses brief, jalankan engine tiap lab 1/1, dan submit flag langsung dari halaman ini.</div>
+    <div class="muted">
+      IP Host terdeteksi untuk Kali Linux: <code>{html.escape(detected_ips_str)}</code>
+      &bull; Default Bind: <code>0.0.0.0</code> (bisa diakses dari Kali Linux via <code>{html.escape(kali_ip_default)}:PORT</code> atau atur IP sendiri per lab).
+    </div>
     <div class="stats">
       <div><strong>Progres:</strong> {len(solved)}/{len(check_flag.CHALLENGES)} soal &bull; <strong>{earned_pts}/{total_pts} pts</strong> ({pct}%)</div>
       <div class="progress-wrap"><div class="progress-bar"></div></div>
@@ -302,63 +386,35 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
 
   <div class="tabs">
     <a class="tab {'active' if active_tab=='all' else ''}" href="/?tab=all">Semua Lab</a>
-    <a class="tab {'active' if active_tab=='web' else ''}" href="/?tab=web">1. Web Exploitation</a>
-    <a class="tab {'active' if active_tab=='forensics' else ''}" href="/?tab=forensics">2. Digital Forensics</a>
-    <a class="tab {'active' if active_tab=='crypto' else ''}" href="/?tab=crypto">3. Cryptography</a>
-    <a class="tab {'active' if active_tab=='re' else ''}" href="/?tab=re">4. Reverse Engineering</a>
-    <a class="tab {'active' if active_tab=='hardening' else ''}" href="/?tab=hardening">5. Linux Hardening</a>
+    <a class="tab {'active' if active_tab=='web' else ''}" href="/?tab=web">1. Web (:8081)</a>
+    <a class="tab {'active' if active_tab=='forensics' else ''}" href="/?tab=forensics">2. Forensics (:8082)</a>
+    <a class="tab {'active' if active_tab=='crypto' else ''}" href="/?tab=crypto">3. Crypto (:8083)</a>
+    <a class="tab {'active' if active_tab=='re' else ''}" href="/?tab=re">4. Reverse (:8084)</a>
+    <a class="tab {'active' if active_tab=='hardening' else ''}" href="/?tab=hardening">5. Hardening (:8085)</a>
   </div>
 
   {'<div class="section">' if active_tab in ('all','web') else '<div class="section" style="display:none">'}
-    <h2>1. Lab Web Exploitation (Port 8080)</h2>
-    <div class="engine-bar">
-      <div>Status Engine: {web_status_badge}</div>
-      <div class="inline-form">
-        <form method="POST" action="/engine">
-          <input type="hidden" name="tab" value="{html.escape(active_tab)}">
-          <input type="hidden" name="action" value="{'stop_web' if web_running else 'start_web'}">
-          <button type="submit" class="btn {'btn-danger' if web_running else 'btn-primary'}">
-            {'Stop Web Engine' if web_running else 'Start Web Engine'}
-          </button>
-        </form>
-        {'<a class="btn" href="http://127.0.0.1:8080" target="_blank">Buka Portal Web (:8080)</a>' if web_running else ''}
-      </div>
-    </div>
+    <h2>1. Lab Web Exploitation</h2>
+    {engine_bar("web")}
     {web_cards}
   </div>
 
   {'<div class="section">' if active_tab in ('all','forensics') else '<div class="section" style="display:none">'}
     <h2>2. Lab Digital Forensics</h2>
-    <div class="engine-bar">
-      <div>File tantangan tersedia di <code>02_forensics/challenges/</code></div>
-      <form method="POST" action="/engine">
-        <input type="hidden" name="tab" value="{html.escape(active_tab)}">
-        <input type="hidden" name="action" value="regen_forensics">
-        <button type="submit" class="btn">Regenerate File Forensics</button>
-      </form>
-    </div>
+    {engine_bar("forensics")}
     {for_cards}
   </div>
 
   {'<div class="section">' if active_tab in ('all','crypto') else '<div class="section" style="display:none">'}
     <h2>3. Lab Cryptography</h2>
-    <div class="engine-bar">
-      <div>File soal: <code>03_crypto/challenges.txt</code></div>
-      <div class="inline-form">
-        <a class="btn btn-sm" href="/download?file=03_crypto/wordlist.txt">Download wordlist.txt</a>
-        <form method="POST" action="/engine">
-          <input type="hidden" name="tab" value="{html.escape(active_tab)}">
-          <input type="hidden" name="action" value="regen_crypto">
-          <button type="submit" class="btn btn-sm">Regenerate Soal Crypto</button>
-        </form>
-      </div>
-    </div>
+    {engine_bar("crypto")}
     {cry_cards}
     <details><summary>Lihat Isi 03_crypto/challenges.txt</summary><pre>{crypto_txt}</pre></details>
   </div>
 
   {'<div class="section">' if active_tab in ('all','re') else '<div class="section" style="display:none">'}
     <h2>4. Lab Reverse Engineering & Misc</h2>
+    {engine_bar("re")}
     {rev_cards}
     <details><summary>Lihat Kode: 04_re_misc/vault_check.py</summary><pre>{vault_py}</pre></details>
     <details><summary>Lihat Kode: 04_re_misc/decoder_mystery.py</summary><pre>{decoder_py}</pre></details>
@@ -366,8 +422,9 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
 
   {'<div class="section">' if active_tab in ('all','hardening') else '<div class="section" style="display:none">'}
     <h2>5. Lab Linux Hardening & Audit</h2>
+    {engine_bar("hardening")}
     <div class="engine-bar">
-      <div>Docker Container Lab: <code>{html.escape(dk_status)}</code></div>
+      <div>Docker Container Lab (Opsional): <code>{html.escape(dk_status)}</code></div>
       <div class="inline-form">
         <form method="POST" action="/engine">
           <input type="hidden" name="tab" value="{html.escape(active_tab)}">
@@ -383,7 +440,7 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
     </div>
     {hrd_cards}
     <div class="chal-card">
-      <strong>Inspeksi 5 File Konfigurasi Server (Simulasi Tanpa Docker)</strong>
+      <strong>Inspeksi 5 File Konfigurasi Server (Bisa juga via <code>nc &lt;IP&gt; 8085</code>)</strong>
       <p class="brief">Buka file-file di bawah ini, lalu isi 5 pertanyaan audit untuk mendapatkan flag HRD-01:</p>
       {cfg_blocks}
       {f'<div class="alert alert-ok" style="margin-top:10px;">{html.escape(hrd_result)}</div>' if hrd_result else ''}
@@ -473,19 +530,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
         elif self.path == "/engine":
             action = data.get("action", "")
+            key = data.get("key", "")
             ok, msg = False, "Aksi tidak dikenal."
-            if action == "start_web":
-                ok, msg = start_web_engine()
-            elif action == "stop_web":
-                ok, msg = stop_web_engine()
-            elif action == "regen_forensics":
-                res = subprocess.run([sys.executable, os.path.join(BASE_DIR, "02_forensics", "generate_forensics.py")], cwd=BASE_DIR)
-                ok = res.returncode == 0
-                msg = "File Forensics berhasil dibuat ulang!" if ok else "Gagal membuat file Forensics."
-            elif action == "regen_crypto":
-                res = subprocess.run([sys.executable, os.path.join(BASE_DIR, "03_crypto", "generate_crypto.py")], cwd=BASE_DIR)
-                ok = res.returncode == 0
-                msg = "Soal Crypto berhasil dibuat ulang!" if ok else "Gagal membuat soal Crypto."
+            if action == "start":
+                ok, msg = start_engine(key, data.get("host"), data.get("port"))
+            elif action == "stop":
+                ok, msg = stop_engine(key)
             elif action == "start_docker":
                 res = subprocess.run(
                     ["docker", "compose", "up", "-d"],
@@ -533,8 +583,17 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer((HOST, PORT), DashboardHandler)
-    print(f"Lab Command Center berjalan di http://{HOST}:{PORT} (Tekan Ctrl+C untuk berhenti)")
+    import socketserver
+
+    class FastHTTPServer(ThreadingHTTPServer):
+        def server_bind(self):
+            socketserver.TCPServer.server_bind(self)
+            host, port = self.server_address[:2]
+            self.server_name = str(host)
+            self.server_port = port
+
+    server = FastHTTPServer((HOST, PORT), DashboardHandler)
+    print(f"Lab Command Center berjalan di http://127.0.0.1:{PORT} (dan http://{get_primary_kali_target()}:{PORT} dari Kali Linux)")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
