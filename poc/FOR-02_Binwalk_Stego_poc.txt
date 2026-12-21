@@ -1,0 +1,15 @@
+=== POC FOR-02 : File Tersembunyi di PNG (File Carving) ===
+
+File gambar PNG sebenarnya diakhiri oleh chunk IEND, namun arsip seperti ZIP
+bisa ditempelkan di bagian belakangnya tanpa merusak tampilan gambar. Tool
+binwalk memindai signature file di dalam biner (seperti header ZIP di offset
+0xB4), dan flag -e (--extract) otomatis mengekstrak file tersembunyi tersebut
+ke folder baru bernama _bukti_foto.png.extracted/.
+
+>>> PAYLOAD / COMMAND <<<
+binwalk bukti_foto.png
+binwalk -e bukti_foto.png
+cat _bukti_foto.png.extracted/rahasia.txt
+
+>>> FLAG <<<
+LKS{binwalk_zip_di_dalam_gambar}
