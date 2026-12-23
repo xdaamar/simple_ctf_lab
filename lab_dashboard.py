@@ -14,6 +14,21 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HOST = "0.0.0.0"
 PORT = 8000
 
+AUDIT_QUESTIONS = [
+    ("q1", "permitrootlogin", "1. [sshd_config] Setting apa yang harus diubah ke 'no' agar root tidak bisa login SSH langsung?"),
+    ("q2", "magang", "2. [sudoers] Nama user yang memiliki akses berbahaya 'NOPASSWD: ALL'?"),
+    ("q3", "hidden_backup.sh", "3. [crontab] Nama file script mencurigakan di /tmp yang jalan tiap menit?"),
+    ("q4", "telnet", "4. [ufw_status.txt] Service plaintext berbahaya yang terbuka di port 23?"),
+    ("q5", "backdoor_svc", "5. [passwd_info.txt] Nama user mencurigakan dengan UID 0 (setara root)?"),
+]
+
+AUDIT_STATE = {qkey: {"val": "", "ok": None} for qkey, _, _ in AUDIT_QUESTIONS}
+
+
+def reset_audit_state():
+    for qkey in AUDIT_STATE:
+        AUDIT_STATE[qkey] = {"val": "", "ok": None}
+
 # Konfigurasi 5 engine lab independen (masing-masing punya IP & Port sendiri)
 ENGINES = {
     "web": {
@@ -199,6 +214,9 @@ CHALLENGE_BRIEFS = {
     "CRY-02": {"module": "crypto", "brief": "Ciphertext hex di-XOR dengan 1 byte key (0..255). Brute-force dengan Python dan cari awalan 'LKS{'."},
     "CRY-03": {"module": "crypto", "brief": "Crack hash MD5 menggunakan wordlist.txt, lalu format hasilnya menjadi LKS{password}."},
     "CRY-04": {"module": "crypto", "brief": "Faktorkan n menjadi p dan q, hitung d = pow(e, -1, phi), lalu dekripsi array ciphertext RSA."},
+    "CRY-05": {"module": "crypto", "brief": "Nilai n besar (512-bit), tapi e = 3 dan pesan pendek (m^3 < n). Cari akar pangkat 3 dari ciphertext."},
+    "CRY-06": {"module": "crypto", "brief": "Prima p dan q nilainya berdekatan. Gunakan Fermat Factorization untuk memecah n lalu dekripsi RSA."},
+    "CRY-07": {"module": "crypto", "brief": "Salah satu faktor prima n cukup kecil (> 10^6). Gunakan Pollard's Rho untuk memfaktorkan n lalu dekripsi."},
     "REV-01": {"module": "re", "brief": "Baca logika validasi pada fungsi check_serial_v2() di file vault_check.py.", "download": "/download?file=04_re_misc/vault_check.py"},
     "REV-02": {"module": "re", "brief": "Balikkan operasi matematika di fungsi encode() pada decoder_mystery.py untuk memulihkan flag.", "download": "/download?file=04_re_misc/decoder_mystery.py"},
     "HRD-01": {"module": "hardening", "brief": "Audit 5 file konfigurasi server Linux di tab Hardening (atau via nc) dan jawab semua temuan celah keamanannya."},
@@ -294,8 +312,34 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
 
     web_cards = "".join(challenge_card(c) for c in ["WEB-01", "WEB-02", "WEB-03", "WEB-04"])
     for_cards = "".join(challenge_card(c) for c in ["FOR-01", "FOR-02", "FOR-03"])
-    cry_cards = "".join(challenge_card(c) for c in ["CRY-01", "CRY-02", "CRY-03", "CRY-04"])
+    cry_cards = "".join(challenge_card(c) for c in ["CRY-01", "CRY-02", "CRY-03", "CRY-04", "CRY-05", "CRY-06", "CRY-07"])
     rev_cards = "".join(challenge_card(c) for c in ["REV-01", "REV-02"])
+    audit_score = sum(1 for v in AUDIT_STATE.values() if v["ok"] is True)
+    if audit_score == len(AUDIT_QUESTIONS) and not hrd_result:
+        hrd_result = "SEMPURNA (5/5)! Flag HRD-01: LKS{hardening_linux_amankan_server}"
+
+    audit_rows = []
+    for qkey, _, qlabel in AUDIT_QUESTIONS:
+        st = AUDIT_STATE[qkey]
+        if st["ok"] is True:
+            st_badge = '<span class="badge badge-ok" style="margin-left:8px;">BENAR</span>'
+        elif st["ok"] is False:
+            st_badge = '<span class="badge badge-err" style="margin-left:8px;">SALAH</span>'
+        else:
+            st_badge = ""
+        audit_rows.append(
+            f'<form method="POST" action="/audit" class="q-item">'
+            f'<input type="hidden" name="tab" value="{html.escape(active_tab)}">'
+            f'<input type="hidden" name="qkey" value="{qkey}">'
+            f'<label>{html.escape(qlabel)}{st_badge}</label>'
+            f'<div class="q-row">'
+            f'<input name="answer" value="{html.escape(st["val"])}" placeholder="Isi jawaban lalu klik Submit..." required>'
+            f'<button type="submit" class="btn btn-primary btn-sm">Submit</button>'
+            f'</div>'
+            f'</form>'
+        )
+    audit_html = "\n".join(audit_rows)
+
     hrd_cards = challenge_card("HRD-01")
 
     crypto_txt = html.escape(read_text("03_crypto/challenges.txt"))
@@ -356,7 +400,9 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
     summary {{ cursor: pointer; color: #7dd3fc; font-weight: 600; padding: 4px 0; }}
     .grid-q {{ display: grid; gap: 10px; margin-top: 10px; }}
     .q-item label {{ display: block; font-size: 0.88rem; color: #cbd5e1; margin-bottom: 4px; }}
-    .q-item input {{ width: 100%; }}
+    .q-row {{ display: flex; gap: 8px; align-items: center; }}
+    .q-row input {{ flex: 1; }}
+    .badge-err {{ background: #3f1d2b; color: #fca5a5; border: 1px solid #ef4444; }}
   </style>
 </head>
 <body>
@@ -441,18 +487,12 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
     {hrd_cards}
     <div class="chal-card">
       <strong>Inspeksi 5 File Konfigurasi Server (Bisa juga via <code>nc &lt;IP&gt; 8085</code>)</strong>
-      <p class="brief">Buka file-file di bawah ini, lalu isi 5 pertanyaan audit untuk mendapatkan flag HRD-01:</p>
+      <p class="brief">Buka file-file di bawah ini, lalu submit tiap pertanyaan audit satu per satu ({audit_score}/{len(AUDIT_QUESTIONS)} benar):</p>
       {cfg_blocks}
       {f'<div class="alert alert-ok" style="margin-top:10px;">{html.escape(hrd_result)}</div>' if hrd_result else ''}
-      <form method="POST" action="/audit" class="grid-q">
-        <input type="hidden" name="tab" value="{html.escape(active_tab)}">
-        <div class="q-item"><label>1. [sshd_config] Setting apa yang harus diubah ke 'no' agar root tidak bisa login SSH langsung?</label><input name="q1" required></div>
-        <div class="q-item"><label>2. [sudoers] Nama user yang memiliki akses berbahaya 'NOPASSWD: ALL'?</label><input name="q2" required></div>
-        <div class="q-item"><label>3. [crontab] Nama file script mencurigakan di /tmp yang jalan tiap menit?</label><input name="q3" required></div>
-        <div class="q-item"><label>4. [ufw_status.txt] Service plaintext berbahaya yang terbuka di port 23?</label><input name="q4" required></div>
-        <div class="q-item"><label>5. [passwd_info.txt] Nama user mencurigakan dengan UID 0 (setara root)?</label><input name="q5" required></div>
-        <div><button type="submit" class="btn btn-primary">Periksa Jawaban Audit</button></div>
-      </form>
+      <div class="grid-q">
+        {audit_html}
+      </div>
     </div>
   </div>
 </div>
@@ -557,22 +597,27 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_html(render_page(flash_msg=msg, flash_ok=ok, active_tab=tab))
 
         elif self.path == "/audit":
-            checks = [
-                ("permitrootlogin", data.get("q1", "")),
-                ("magang", data.get("q2", "")),
-                ("hidden_backup.sh", data.get("q3", "")),
-                ("telnet", data.get("q4", "")),
-                ("backdoor_svc", data.get("q5", "")),
-            ]
-            score = sum(1 for key, val in checks if key in val.strip().lower())
-            if score == 5:
-                hrd = "SEMPURNA (5/5)! Flag HRD-01: LKS{hardening_linux_amankan_server}"
-                self.send_html(render_page(flash_msg="Audit Hardening 5/5 benar! Cek flag HRD-01 di kotak hijau.", flash_ok=True, active_tab=tab, hrd_result=hrd))
+            qkey = data.get("qkey", "").strip()
+            ans = data.get("answer", "").strip()
+            qmap = {k: exp for k, exp, _ in AUDIT_QUESTIONS}
+            if qkey in qmap:
+                is_ok = qmap[qkey] in ans.lower()
+                AUDIT_STATE[qkey] = {"val": ans, "ok": is_ok}
+                score = sum(1 for v in AUDIT_STATE.values() if v["ok"] is True)
+                qnum = qkey.replace("q", "")
+                if score == len(AUDIT_QUESTIONS):
+                    hrd = "SEMPURNA (5/5)! Flag HRD-01: LKS{hardening_linux_amankan_server}"
+                    self.send_html(render_page(flash_msg="Audit Hardening 5/5 benar! Cek flag HRD-01 di kotak hijau.", flash_ok=True, active_tab=tab, hrd_result=hrd))
+                elif is_ok:
+                    self.send_html(render_page(flash_msg=f"Pertanyaan {qnum} BENAR! (Progres: {score}/{len(AUDIT_QUESTIONS)})", flash_ok=True, active_tab=tab))
+                else:
+                    self.send_html(render_page(flash_msg=f"Pertanyaan {qnum} masih salah. Periksa lagi file konfigurasinya!", flash_ok=False, active_tab=tab))
             else:
-                self.send_html(render_page(flash_msg=f"Skor audit baru {score}/5. Periksa lagi file konfigurasi!", flash_ok=False, active_tab=tab))
+                self.send_html(render_page(flash_msg="Pertanyaan audit tidak dikenal.", flash_ok=False, active_tab=tab))
 
         elif self.path == "/reset":
             check_flag.save_progress(set())
+            reset_audit_state()
             self.send_html(render_page(flash_msg="Progres skor berhasil di-reset.", flash_ok=True, active_tab=tab))
 
         else:
