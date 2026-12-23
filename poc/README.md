@@ -11,6 +11,10 @@ Kumpulan catatan teknik, payload, dan PoC lengkap untuk 6 modul pembelajaran:
    - `WEB-06_SQLi_Union_poc.txt` — UNION-Based SQL Injection
    - `WEB-07_CmdInjection_poc.txt` — OS Command Injection
    - `WEB-08_JWT_Bypass_poc.txt` — JWT `alg: none` & Weak Secret
+   - `WEB-09_XSS_Reflected_poc.txt` — Reflected XSS
+   - `WEB-10_SSTI_Template_poc.txt` — Server-Side Template Injection
+   - `WEB-11_SSRF_Internal_poc.txt` — Server-Side Request Forgery
+   - `WEB-12_BrokenAccess_poc.txt` — Broken Access Control (Header / Method Bypass)
 
 2. **`02_forensics/`**
    - `FOR-01_PNG_Metadata_poc.txt` — Metadata PNG (`strings` / `exiftool`)

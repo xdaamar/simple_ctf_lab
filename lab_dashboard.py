@@ -220,6 +220,10 @@ CHALLENGE_BRIEFS = {
     "WEB-06": {"module": "web", "brief": "Manfaatkan UNION SELECT pada parameter ?q= di /search (3 kolom) untuk membaca tabel 'secrets'.", "path": "/search?q=Mikrotik"},
     "WEB-07": {"module": "web", "brief": "Suntikkan operator shell (;, &&, |) pada parameter ?host= di /ping untuk membaca flag.txt.", "path": "/ping?host=127.0.0.1"},
     "WEB-08": {"module": "web", "brief": "Ubah klaim JWT di /jwt menjadi role='admin' dengan alg='none' atau crack secret lemah (wordlist).", "path": "/jwt"},
+    "WEB-09": {"module": "web", "brief": "Input parameter ?name= di /xss dirender tanpa html.escape(). Suntikkan payload JavaScript (XSS).", "path": "/xss?name=Siswa"},
+    "WEB-10": {"module": "web", "brief": "Template engine di /ssti mengevaluasi ekspresi {{ ... }}. Uji dengan {{7*7}} lalu baca variabel config.", "path": "/ssti?name=LKS"},
+    "WEB-11": {"module": "web", "brief": "Manfaatkan fitur preview ?url= di /fetch untuk mengakses http://127.0.0.1/internal_admin (SSRF).", "path": "/fetch?url=http://example.com"},
+    "WEB-12": {"module": "web", "brief": "Endpoint /admin_api menolak GET eksternal. Bypass dengan header X-Forwarded-For: 127.0.0.1 atau ubah method ke POST.", "path": "/admin_api"},
     "FOR-01": {"module": "forensics", "brief": "Analisis metadata/strings pada file banner_lks.png untuk menemukan flag tersembunyi.", "download": "/download?file=02_forensics/challenges/banner_lks.png"},
     "FOR-02": {"module": "forensics", "brief": "File bukti_foto.png ditempeli arsip ZIP di bagian belakang (file carving / binwalk / signature PK).", "download": "/download?file=02_forensics/challenges/bukti_foto.png"},
     "FOR-03": {"module": "forensics", "brief": "Analisis file log auth_traffic.log untuk menemukan payload HTTP plaintext yang bocor.", "download": "/download?file=02_forensics/challenges/auth_traffic.log"},
@@ -329,7 +333,7 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
           <div class="chal-actions">{extra_links}{form_html}</div>
         </div>"""
 
-    web_cards = "".join(challenge_card(c) for c in ["WEB-01", "WEB-02", "WEB-03", "WEB-04", "WEB-05", "WEB-06", "WEB-07", "WEB-08"])
+    web_cards = "".join(challenge_card(c) for c in ["WEB-01", "WEB-02", "WEB-03", "WEB-04", "WEB-05", "WEB-06", "WEB-07", "WEB-08", "WEB-09", "WEB-10", "WEB-11", "WEB-12"])
     for_cards = "".join(challenge_card(c) for c in ["FOR-01", "FOR-02", "FOR-03", "FOR-04", "FOR-05", "FOR-06"])
     cry_cards = "".join(challenge_card(c) for c in ["CRY-01", "CRY-02", "CRY-03", "CRY-04", "CRY-05", "CRY-06", "CRY-07"])
     rev_cards = "".join(challenge_card(c) for c in ["REV-01", "REV-02"])
