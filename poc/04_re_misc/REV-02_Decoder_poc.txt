@@ -1,0 +1,11 @@
+=== POC REV-02 : Reverse Transformasi Encode (decoder_mystery.py) ===
+
+Fungsi encode() melakukan (ord(ch) ^ 0x05) + 16. Pakai aturan LIFO (balikkan
+urutan & lawan operasinya): kurangi 16 dulu lalu XOR dengan 0x05 -> chr((v-16)^0x05).
+Bisa langsung pakai RevForge menu [1] dengan operasi: ^0x05, +16.
+
+>>> PAYLOAD / COMMAND <<<
+python3 -c "d=[89,94,102,142,135,112,131,112,135,134,112,106,112,123,114,124,123,112,112,135,124,123,114,106,121,122,114,124,126,116,106,113,116,134,116,135,136]; print(''.join(chr((v-16)^0x05) for v in d))"
+
+>>> FLAG <<<
+LKS{reverse_engineering_logika_dasar}

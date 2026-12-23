@@ -1,0 +1,13 @@
+=== POC FOR-04 : Magic Bytes PNG Rusak (broken_logo.png) ===
+
+Setiap file PNG valid wajib diawali 8 byte magic bytes: 89 50 4E 47 0D 0A 1A 0A.
+Di soal ini 4 byte pertama diubah menjadi "XXXX" sehingga image viewer gagal
+membukanya. Bisa dicek langsung dengan strings atau diperbaiki header-nya.
+
+>>> PAYLOAD / COMMAND <<<
+strings broken_logo.png | grep "LKS{"
+# Atau perbaiki 4 byte pertama dengan Python:
+python3 -c "d=open('broken_logo.png','rb').read(); open('fixed.png','wb').write(b'\x89PNG'+d[4:])"
+
+>>> FLAG <<<
+LKS{fix_magic_bytes_png}

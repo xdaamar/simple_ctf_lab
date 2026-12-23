@@ -76,6 +76,15 @@ ENGINES = {
         "label": "Lab 5: Linux Hardening (TCP)",
         "kali_hint": "nc {ip} {port}",
     },
+    "pwn": {
+        "proc": None,
+        "script": os.path.join(BASE_DIR, "06_pwn", "server.py"),
+        "host": "0.0.0.0",
+        "port": 8086,
+        "proto": "tcp",
+        "label": "Lab 6: Binary Exploitation / PWN (TCP)",
+        "kali_hint": "nc {ip} {port}",
+    },
 }
 
 
@@ -207,9 +216,16 @@ CHALLENGE_BRIEFS = {
     "WEB-02": {"module": "web", "brief": "Halaman /profile?id=1 menampilkan data siswa berdasarkan parameter ID. Cari data rahasia juri (IDOR).", "path": "/profile?id=1"},
     "WEB-03": {"module": "web", "brief": "Viewer /view?file=pengumuman.txt membaca folder public_docs/. Baca file secret_flag.txt di folder induknya (Path Traversal).", "path": "/view?file=pengumuman.txt"},
     "WEB-04": {"module": "web", "brief": "Periksa Cookie 'role' di halaman /panel lewat DevTools (F12), decode/encode Base64 menjadi 'admin'.", "path": "/panel"},
+    "WEB-05": {"module": "web", "brief": "Lakukan recon ke /robots.txt atau directory fuzzing untuk menemukan file backup sensitif yang bocor.", "path": "/robots.txt"},
+    "WEB-06": {"module": "web", "brief": "Manfaatkan UNION SELECT pada parameter ?q= di /search (3 kolom) untuk membaca tabel 'secrets'.", "path": "/search?q=Mikrotik"},
+    "WEB-07": {"module": "web", "brief": "Suntikkan operator shell (;, &&, |) pada parameter ?host= di /ping untuk membaca flag.txt.", "path": "/ping?host=127.0.0.1"},
+    "WEB-08": {"module": "web", "brief": "Ubah klaim JWT di /jwt menjadi role='admin' dengan alg='none' atau crack secret lemah (wordlist).", "path": "/jwt"},
     "FOR-01": {"module": "forensics", "brief": "Analisis metadata/strings pada file banner_lks.png untuk menemukan flag tersembunyi.", "download": "/download?file=02_forensics/challenges/banner_lks.png"},
     "FOR-02": {"module": "forensics", "brief": "File bukti_foto.png ditempeli arsip ZIP di bagian belakang (file carving / binwalk / signature PK).", "download": "/download?file=02_forensics/challenges/bukti_foto.png"},
     "FOR-03": {"module": "forensics", "brief": "Analisis file log auth_traffic.log untuk menemukan payload HTTP plaintext yang bocor.", "download": "/download?file=02_forensics/challenges/auth_traffic.log"},
+    "FOR-04": {"module": "forensics", "brief": "Header PNG pada broken_logo.png rusak (XXXX). Perbaiki magic bytes-nya atau cek chunk PNG-nya.", "download": "/download?file=02_forensics/challenges/broken_logo.png"},
+    "FOR-05": {"module": "forensics", "brief": "Buka file capture_lks.pcap di Wireshark / tshark untuk mencari trafik HTTP plaintext yang membocorkan flag.", "download": "/download?file=02_forensics/challenges/capture_lks.pcap"},
+    "FOR-06": {"module": "forensics", "brief": "Lakukan file carving pada usb_image.raw (binwalk -e / foremost) untuk mengekstrak PNG tersembunyi.", "download": "/download?file=02_forensics/challenges/usb_image.raw"},
     "CRY-01": {"module": "crypto", "brief": "Decode pesan Base64 lalu geser hurufnya dengan ROT13 (cek detail soal di tab Cryptography atau via nc)."},
     "CRY-02": {"module": "crypto", "brief": "Ciphertext hex di-XOR dengan 1 byte key (0..255). Brute-force dengan Python dan cari awalan 'LKS{'."},
     "CRY-03": {"module": "crypto", "brief": "Crack hash MD5 menggunakan wordlist.txt, lalu format hasilnya menjadi LKS{password}."},
@@ -220,6 +236,9 @@ CHALLENGE_BRIEFS = {
     "REV-01": {"module": "re", "brief": "Baca logika validasi pada fungsi check_serial_v2() di file vault_check.py.", "download": "/download?file=04_re_misc/vault_check.py"},
     "REV-02": {"module": "re", "brief": "Balikkan operasi matematika di fungsi encode() pada decoder_mystery.py untuk memulihkan flag.", "download": "/download?file=04_re_misc/decoder_mystery.py"},
     "HRD-01": {"module": "hardening", "brief": "Audit 5 file konfigurasi server Linux di tab Hardening (atau via nc) dan jawab semua temuan celah keamanannya."},
+    "PWN-01": {"module": "pwn", "brief": "Koneksi via nc <IP> 8086 (menu 1). Overflow buffer buf[16] untuk menimpa variabel is_admin di stack.", "download": "/download?file=06_pwn/vuln_source.c"},
+    "PWN-02": {"module": "pwn", "brief": "Koneksi via nc <IP> 8086 (menu 2). Manfaatkan Integer Overflow 32-bit atau qty negatif saat membeli flag.", "download": "/download?file=06_pwn/vuln_source.c"},
+    "PWN-03": {"module": "pwn", "brief": "Koneksi via nc <IP> 8086 (menu 3). Eksploitasi Format String (%p / %x / %s) pada printf(input) untuk membocorkan stack.", "download": "/download?file=06_pwn/vuln_source.c"},
 }
 
 
@@ -310,10 +329,11 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
           <div class="chal-actions">{extra_links}{form_html}</div>
         </div>"""
 
-    web_cards = "".join(challenge_card(c) for c in ["WEB-01", "WEB-02", "WEB-03", "WEB-04"])
-    for_cards = "".join(challenge_card(c) for c in ["FOR-01", "FOR-02", "FOR-03"])
+    web_cards = "".join(challenge_card(c) for c in ["WEB-01", "WEB-02", "WEB-03", "WEB-04", "WEB-05", "WEB-06", "WEB-07", "WEB-08"])
+    for_cards = "".join(challenge_card(c) for c in ["FOR-01", "FOR-02", "FOR-03", "FOR-04", "FOR-05", "FOR-06"])
     cry_cards = "".join(challenge_card(c) for c in ["CRY-01", "CRY-02", "CRY-03", "CRY-04", "CRY-05", "CRY-06", "CRY-07"])
     rev_cards = "".join(challenge_card(c) for c in ["REV-01", "REV-02"])
+    pwn_cards = "".join(challenge_card(c) for c in ["PWN-01", "PWN-02", "PWN-03"])
     audit_score = sum(1 for v in AUDIT_STATE.values() if v["ok"] is True)
     if audit_score == len(AUDIT_QUESTIONS) and not hrd_result:
         hrd_result = "SEMPURNA (5/5)! Flag HRD-01: LKS{hardening_linux_amankan_server}"
@@ -345,6 +365,7 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
     crypto_txt = html.escape(read_text("03_crypto/challenges.txt"))
     vault_py = html.escape(read_text("04_re_misc/vault_check.py"))
     decoder_py = html.escape(read_text("04_re_misc/decoder_mystery.py"))
+    pwn_c = html.escape(read_text("06_pwn/vuln_source.c"))
     cfg_files = ["sshd_config", "sudoers", "crontab", "ufw_status.txt", "passwd_info.txt"]
     cfg_blocks = "".join(
         f"<details><summary>{cf}</summary><pre>{html.escape(read_text(f'05_hardening/server_configs/{cf}'))}</pre></details>"
@@ -437,6 +458,7 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
     <a class="tab {'active' if active_tab=='crypto' else ''}" href="/?tab=crypto">3. Crypto (:8083)</a>
     <a class="tab {'active' if active_tab=='re' else ''}" href="/?tab=re">4. Reverse (:8084)</a>
     <a class="tab {'active' if active_tab=='hardening' else ''}" href="/?tab=hardening">5. Hardening (:8085)</a>
+    <a class="tab {'active' if active_tab=='pwn' else ''}" href="/?tab=pwn">6. PWN (:8086)</a>
   </div>
 
   {'<div class="section">' if active_tab in ('all','web') else '<div class="section" style="display:none">'}
@@ -494,6 +516,13 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
         {audit_html}
       </div>
     </div>
+  </div>
+
+  {'<div class="section">' if active_tab in ('all','pwn') else '<div class="section" style="display:none">'}
+    <h2>6. Lab Binary Exploitation (PWN)</h2>
+    {engine_bar("pwn")}
+    {pwn_cards}
+    <details><summary>Lihat Source Code Referensi: 06_pwn/vuln_source.c</summary><pre>{pwn_c}</pre></details>
   </div>
 </div>
 </body>

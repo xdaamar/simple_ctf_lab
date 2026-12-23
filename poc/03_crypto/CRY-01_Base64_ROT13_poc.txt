@@ -1,0 +1,10 @@
+=== POC CRY-01 : Warmup Encoding Berlapis (Base64 + ROT13) ===
+
+Pesan di-encode dua lapis: ROT13 lalu Base64. Untuk membukanya, lakukan
+proses kebalikannya (LIFO): decode Base64 terlebih dahulu, baru ROT13.
+
+>>> PAYLOAD / COMMAND <<<
+echo "WVhGe2ViZzEzX3FuYV9vbmZyNjRfam5lemhjX3l4Zn0=" | base64 -d | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+
+>>> FLAG <<<
+LKS{rot13_dan_base64_warmup_lks}

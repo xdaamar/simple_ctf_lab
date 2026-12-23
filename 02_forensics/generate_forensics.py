@@ -57,7 +57,44 @@ def main():
     with open(os.path.join(OUT_DIR, "auth_traffic.log"), "w", encoding="utf-8") as f:
         f.write("\n".join(log_lines) + "\n")
 
-    print("Berhasil membuat 3 file tantangan forensik di:", OUT_DIR)
+    # FOR-04: Corrupted PNG Magic Bytes (header rusak)
+    png4 = create_minimal_png(
+        rgb=(46, 204, 113),
+        text_comment=b"Flag\x00LKS{fix_magic_bytes_png}",
+    )
+    broken_png4 = b"XXXX" + png4[4:]
+    with open(os.path.join(OUT_DIR, "broken_logo.png"), "wb") as f:
+        f.write(broken_png4)
+
+    # FOR-05: Valid PCAP file berisi HTTP plaintext packet
+    http_payload = (
+        b"GET /secret_panel?flag=LKS{pcap_wireshark_plaintext} HTTP/1.1\r\n"
+        b"Host: portal-lks.local\r\nUser-Agent: curl/8.4.0\r\n\r\n"
+    )
+    tcp_hdr = struct.pack(">HHIIHHHH", 54321, 80, 1, 0, 0x5018, 65535, 0, 0)
+    ip_total_len = 20 + len(tcp_hdr) + len(http_payload)
+    ip_hdr = struct.pack(
+        ">BBHHHBBH4s4s",
+        0x45, 0, ip_total_len, 1, 0, 64, 6, 0,
+        bytes([192, 168, 56, 101]), bytes([192, 168, 56, 1]),
+    )
+    eth_hdr = struct.pack(">6s6sH", b"\xaa\xbb\xcc\xdd\xee\x01", b"\xaa\xbb\xcc\xdd\xee\x02", 0x0800)
+    frame = eth_hdr + ip_hdr + tcp_hdr + http_payload
+    pcap_global = struct.pack("<IHHIIII", 0xA1B2C3D4, 2, 4, 0, 0, 65535, 1)
+    pcap_pkt = struct.pack("<IIII", 1700000000, 0, len(frame), len(frame))
+    with open(os.path.join(OUT_DIR, "capture_lks.pcap"), "wb") as f:
+        f.write(pcap_global + pcap_pkt + frame)
+
+    # FOR-06: Raw USB/Disk image dengan PNG tersembunyi di tengah-tengah (carving)
+    png6 = create_minimal_png(
+        rgb=(241, 196, 15),
+        text_comment=b"Secret\x00LKS{carving_usb_image_sukses}",
+    )
+    raw_disk = (b"\x00" * 512) + b"LKS_DISK_HEADER_FAT32" + (b"\xff" * 256) + png6 + (b"\x00" * 512)
+    with open(os.path.join(OUT_DIR, "usb_image.raw"), "wb") as f:
+        f.write(raw_disk)
+
+    print("Berhasil membuat 6 file tantangan forensik di:", OUT_DIR)
 
 
 if __name__ == "__main__":

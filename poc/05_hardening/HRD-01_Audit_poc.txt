@@ -1,0 +1,16 @@
+=== POC HRD-01 : Linux Server Hardening & Audit ===
+
+Periksa 5 file konfigurasi server (via Dashboard atau nc <IP> 8085) dan temukan
+5 celah keamanan umum pada server Linux:
+1. sshd_config     : PermitRootLogin (ubah ke 'no' agar root tidak login SSH)
+2. sudoers         : magang (user dengan hak berbahaya NOPASSWD: ALL)
+3. crontab         : hidden_backup.sh (script mencurigakan di /tmp tiap menit)
+4. ufw_status.txt  : telnet (service plaintext berbahaya di port 23)
+5. passwd_info.txt : backdoor_svc (user non-root dengan UID 0)
+
+>>> PAYLOAD / COMMAND <<<
+nc 192.168.56.1 8085
+# Atau submit 1/1 langsung di tab 5. Hardening pada Dashboard.
+
+>>> FLAG <<<
+LKS{hardening_linux_amankan_server}

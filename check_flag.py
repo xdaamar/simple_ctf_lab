@@ -10,9 +10,16 @@ CHALLENGES = {
     "WEB-02": ("Web: Rapor Siswa Rahasia (IDOR)", 100, "6899ad8bdc512230d6e503e24345d2fb4aef931ed2e14ec790935bfabd64a208"),
     "WEB-03": ("Web: Viewer Dokumen (Path Traversal)", 150, "995aa3e16ccf3f789dd01d41e713132e527b268cced0654a75b89b11547cf854"),
     "WEB-04": ("Web: Panel Pengurus (Weak Cookie)", 150, "fd3f4a11b98dfca5e79b9a7c8430b27ffbc9907ed88c6a6a2613752ef198632d"),
+    "WEB-05": ("Web: Recon & Backup File (/robots.txt)", 150, "b7591448b485a52832697cbaf1907c9617f86c66620ca830800ffa4b4bd42a5a"),
+    "WEB-06": ("Web: UNION SQL Injection (/search)", 150, "63414210dc60251e3c543492371660ab85f91354dde677a48f1961396e232280"),
+    "WEB-07": ("Web: OS Command Injection (/ping)", 200, "7decbecca46e69f4b61d3057047e91733947c765be1f7a93982bd6102ab4d8a3"),
+    "WEB-08": ("Web: JWT Weak Secret / alg=none (/jwt)", 200, "5b40ed3fe1d5499dd6e1c3c793c4e292b8037cd0eb9cfbda31e00f5f37eb3de9"),
     "FOR-01": ("Forensics: Metadata Gambar", 100, "d722aa48bc5ca0b217e0422040b9f912c741bccb3811ddfe20ad4d5e07298c4b"),
     "FOR-02": ("Forensics: File Tersembunyi di PNG", 150, "92924edd850adc3676282ab5037ba788f7987c0d9dc7a3a782d3817c9153db49"),
     "FOR-03": ("Forensics: Analisis Log HTTP", 150, "9d66b0f36bb5d7870246f66529df003b8a35cfcc6d793070c03ca9faac0a4f85"),
+    "FOR-04": ("Forensics: Magic Bytes PNG Rusak", 150, "56af1cfa1a63836a3e6abb1e3e19f44a66448a8f355602ed64ef0084e231f13a"),
+    "FOR-05": ("Forensics: Analisis PCAP Wireshark", 150, "03901c922266f8c81f5ba4a9e1dd47c0e7f346f73b6c7f1061800931dff4a32f"),
+    "FOR-06": ("Forensics: Carving USB Raw Image", 200, "37f99872c188c752e2f59a2e3228872a995f4e45ed72036ace6c2f3a72bcfb2c"),
     "CRY-01": ("Crypto: Warmup Encoding Berlapis", 50, "6e7c346ee433bac51a600dcb94333ab6fded92a50e117df1acaf8d4dc5956c0f"),
     "CRY-02": ("Crypto: Single-Byte XOR", 100, "016ed6ca4d73361d8a48b0435128d789417916a0b4ccaeef2ff0708fe9d1e133"),
     "CRY-03": ("Crypto: Crack Password MD5", 100, "d8dce2213bdf7275786218e78749c5cf6bb2eb3c5dca9054604386647170971e"),
@@ -23,6 +30,9 @@ CHALLENGES = {
     "REV-01": ("Reverse: Cek Serial Key", 100, "3b236d5df4c79545b2adaf3e3b6c1f82569056ce6ff0402316a136830dadc45b"),
     "REV-02": ("Reverse: Dekoder Obfuscated", 150, "27effc8bad3e6de8bafc80f3547ca29a593bb39129f4f406659c073fb7410ddb"),
     "HRD-01": ("Hardening: Audit Konfigurasi Server", 200, "b9e9b592a6e40561751107c295990da9f78f0fbef3eda8c2e03dd20e556bb29a"),
+    "PWN-01": ("PWN: Buffer Overflow (Overwrite Admin)", 150, "0a8688134505a985551d88ba7bc71e514a2744894c5e77129e8271e84a88df1e"),
+    "PWN-02": ("PWN: Integer Overflow (Shop Balance)", 200, "88e982921620e44d5b7b7e5a8d4656d0c7a019275d904995d05d7f62d85d5392"),
+    "PWN-03": ("PWN: Format String Stack Leak", 250, "a8ac2c53949fa02e00a533a4d5e1a13b9640796c81c4adf58bddac9b44897db8"),
 }
 
 

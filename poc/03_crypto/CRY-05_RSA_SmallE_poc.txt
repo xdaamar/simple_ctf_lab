@@ -1,0 +1,11 @@
+=== POC CRY-05 : RSA Small Exponent (e=3, m^3 < n) ===
+
+Nilai n besar (512-bit), tetapi e = 3 dan pesan cukup pendek sehingga m^3 < n.
+Operasi modulo n tidak pernah memotong nilai ciphertext, jadi cukup hitung
+akar pangkat 3 persis (tanpa presisi float) menggunakan integer_nth_root().
+
+>>> PAYLOAD / COMMAND <<<
+python3 rsa_auto.py --file soal_1_small_e.txt
+
+>>> FLAG <<<
+LKS{e3_tanpa_mod}

@@ -1,0 +1,11 @@
+=== POC CRY-07 : RSA Unbalanced Factor (Pollard's Rho) ===
+
+Salah satu faktor prima n cukup kecil (~26-bit > 10^6) sementara faktor lainnya
+besar (~100-bit). Algoritma Pollard's Rho menemukan faktor p = 67140209 dengan
+cepat memakai gcd(|x - y|, n), lalu hitung phi, d = pow(e, -1, phi), dan dekripsi.
+
+>>> PAYLOAD / COMMAND <<<
+python3 rsa_auto.py --file soal_3_pollard_rho.txt
+
+>>> FLAG <<<
+LKS{rho_mantap}
