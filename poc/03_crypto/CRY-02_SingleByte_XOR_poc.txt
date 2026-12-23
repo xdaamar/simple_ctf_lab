@@ -1,11 +1,17 @@
 === POC CRY-02 : Single-Byte XOR Bruteforce ===
 
-Setiap byte plaintext di-XOR dengan 1 byte key (0..255). Karena ruang key
-sangat kecil (hanya 256 kemungkinan), kita brute-force semua key lalu cari
-hasil yang berawalan "LKS{" (ketemu di key 0x5a).
+[KENAPA TEKNIK INI]
+Plaintext di-XOR dengan 1 byte key (hanya 256 kemungkinan: 0..255). Karena
+ruang key sangat kecil, kita coba semua 256 key dengan Python lalu saring
+hasil yang berawalan "LKS{".
 
->>> PAYLOAD / COMMAND <<<
+[ARTI COMMAND / PAYLOAD]
+- bytes.fromhex(...)   : Ubah string hex ciphertext menjadi deretan byte angka
+- x ^ k for x in b     : XOR setiap byte dengan kandidat key k (0..255)
+- startswith(b'LKS{')  : Ambil hanya hasil yang depannya cocok format flag
+
+[COMMAND / PAYLOAD]
 python3 -c "b=bytes.fromhex('1611092122352805293b2e2f0538232e3f0538282f2e3f3c3528393f053f2027'); print([bytes(x^k for x in b).decode('latin-1') for k in range(256) if bytes(x^k for x in b).startswith(b'LKS{')])"
 
->>> FLAG <<<
+[FLAG]
 LKS{xor_satu_byte_bruteforce_ez}

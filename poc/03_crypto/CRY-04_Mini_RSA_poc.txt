@@ -1,12 +1,17 @@
 === POC CRY-04 : Mini RSA (Faktorisasi n Kecil) ===
 
-Keamanan RSA bergantung pada sulitnya memfaktorkan modulus n = p * q. Karena
-nilai n di soal ini kecil (3233), kita bisa langsung memfaktorkannya menjadi
-p = 53 dan q = 61, hitung totient phi = (p-1)*(q-1) = 3120, cari private key
-d = pow(e, -1, phi) = 2753, lalu dekripsi tiap angka dengan pow(c, d, n) -> chr().
+[KENAPA TEKNIK INI]
+RSA aman hanya jika n sulit difaktorkan. Karena n = 3233 sangat kecil, kita
+bisa memecahnya jadi p = 53 dan q = 61, hitung phi = (p-1)*(q-1), cari
+private key d = pow(e, -1, phi), lalu dekripsi tiap angka dengan pow(c, d, n).
 
->>> PAYLOAD / COMMAND <<<
+[ARTI COMMAND / PAYLOAD]
+- n % i == 0        : Cari faktor prima p pembagi n, lalu q = n // p
+- pow(e, -1, phi)   : Cari invers modulo (private key d)
+- chr(pow(x, d, n)) : Dekripsi tiap angka ciphertext lalu ubah ke huruf ASCII
+
+[COMMAND / PAYLOAD]
 python3 -c "n,e=3233,17; c=[2726,597,2680,855,2412,1230,1632,119,690,1313,281,3179,745,119,1313,1830,1516]; p=[i for i in range(2,int(n**0.5)+1) if n%i==0][0]; q=n//p; d=pow(e,-1,(p-1)*(q-1)); print(''.join(chr(pow(x,d,n)) for x in c))"
 
->>> FLAG <<<
+[FLAG]
 LKS{rsa_kecil_ez}

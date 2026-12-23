@@ -1,12 +1,16 @@
-=== POC FOR-03 : Analisis Log HTTP Plaintext (auth_traffic.log) ===
+=== POC FOR-03 : Analisis Log HTTP (auth_traffic.log) ===
 
-Trafik HTTP yang tidak terenkripsi mencatat parameter query langsung di access
-log. Pada baris request GET /api/backup?payload=..., terdapat string Base64
-yang jika di-decode berisi kredensial dan flag.
+[KENAPA TEKNIK INI]
+Trafik HTTP (non-HTTPS) mencatat URL dan parameter query secara terang-terangan
+di access log. Di baris ?payload=..., datanya cuma di-encode Base64.
 
->>> PAYLOAD / COMMAND <<<
+[ARTI COMMAND / PAYLOAD]
+- grep "payload=" : Cari baris log yang mengandung kata "payload="
+- base64 -d       : Decode (-d) string Base64 kembali menjadi teks asli
+
+[COMMAND / PAYLOAD]
 grep "payload=" auth_traffic.log
 echo "dXNlcj1wYW5pdGlhJnRva2VuPUxLU3todHRwX3BsYWludGV4dF9sb2dfYm9jb3J9" | base64 -d
 
->>> FLAG <<<
+[FLAG]
 LKS{http_plaintext_log_bocor}

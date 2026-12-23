@@ -1,13 +1,17 @@
-=== POC CRY-03 : Crack Password MD5 ===
+=== POC CRY-03 : Crack Password MD5 (Wordlist) ===
 
-Hash MD5 bersifat satu arah (tidak bisa di-decode langsung), tapi nilainya
-selalu sama untuk input yang sama. Dengan metode dictionary attack, setiap
-kata di wordlist.txt di-hash ulang ke MD5 lalu dicocokkan dengan target hash
-(406aaac10e2a09a3de0269a6f88c4d67). Bisa pakai John.
+[KENAPA TEKNIK INI]
+MD5 adalah hash satu arah (tidak bisa di-decode). Cara membukanya adalah
+dictionary attack: hash ulang setiap kata di wordlist.txt ke MD5 lalu
+cocokkan dengan target hash.
 
->>> PAYLOAD / COMMAND <<<
-echo "406aaac10e2a09a3de0269a6f88c4d67" > hash.txt
-john --format=Raw-MD5 --wordlist=wordlist.txt hash.txt
+[ARTI COMMAND / PAYLOAD]
+- hashlib.md5(...).hexdigest() : Hitung hash MD5 tiap kata di wordlist
+- == h                         : Cek apakah hash-nya sama dengan target
+- john --format=Raw-MD5        : Alternatif pakai John the Ripper di CPU (tanpa GPU/OpenCL)
 
->>> FLAG <<<
+[COMMAND / PAYLOAD]
+python3 -c "import hashlib; h='406aaac10e2a09a3de0269a6f88c4d67'; print([w.strip() for w in open('wordlist.txt') if hashlib.md5(w.strip().encode()).hexdigest()==h])"
+
+[FLAG]
 LKS{smkbisa2026}

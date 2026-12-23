@@ -1,12 +1,16 @@
-=== POC FOR-01 : Metadata PNG (tEXt Chunk / Strings) ===
+=== POC FOR-01 : Metadata PNG (banner_lks.png) ===
 
-File PNG menyimpan informasi tambahan (Author, Comment, Software) di dalam
-chunk tEXt tanpa memengaruhi tampilan gambar. Tool strings atau exiftool
-langsung menampilkan teks yang tersimpan di chunk tersebut.
+[KENAPA TEKNIK INI]
+File gambar PNG bisa menyimpan teks tambahan (Author/Comment) di dalam chunk
+tEXt tanpa mengubah tampilan gambar. Command strings langsung menarik semua
+teks terbaca dari dalam file biner.
 
->>> PAYLOAD / COMMAND <<<
+[ARTI COMMAND / PAYLOAD]
+- strings <file> : Ekstrak semua rangkaian karakter ASCII yang bisa dibaca dari file biner
+- | grep "LKS{"  : Saring output agar hanya menampilkan baris yang ada kata "LKS{"
+
+[COMMAND / PAYLOAD]
 strings banner_lks.png | grep "LKS{"
-exiftool banner_lks.png
 
->>> FLAG <<<
+[FLAG]
 LKS{metadata_png_selalu_cek_strings}

@@ -1,12 +1,17 @@
 === POC FOR-06 : Disk Image File Carving (usb_image.raw) ===
 
-Raw disk image berisi sisa data biner termasuk file PNG yang masih utuh di
-tengah blok byte (header 89 50 4E 47 sampai IEND). Tool binwalk mendeteksi
-signature PNG tersebut dan mengekstraknya otomatis ke folder baru.
+[KENAPA TEKNIK INI]
+Raw disk image berisi tumpukan byte mentah termasuk file PNG yang masih utuh
+di tengahnya. Binwalk mencari signature header file (file carving) dan
+mengekstrak gambar tersembunyi itu ke folder baru.
 
->>> PAYLOAD / COMMAND <<<
+[ARTI COMMAND / PAYLOAD]
+- binwalk -e <file> : Pindai & ekstrak (-e) semua file yang tertanam di raw image
+- strings .../*     : Baca teks/metadata di dalam file hasil ekstraksi
+
+[COMMAND / PAYLOAD]
 binwalk -e usb_image.raw
 strings _usb_image.raw.extracted/* | grep "LKS{"
 
->>> FLAG <<<
+[FLAG]
 LKS{carving_usb_image_sukses}

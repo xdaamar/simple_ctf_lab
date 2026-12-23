@@ -1,35 +1,17 @@
-=== POC CRY-06 : RSA Fermat Factorization (p dan q Berdekatan) ===
+=== POC CRY-06 : RSA Fermat Factorization (p dan q Dekat) ===
 
-Jika generator prima bermasalah sehingga p dan q nilainya berdekatan, kita
-tidak bisa memakai Trial Division karena n terlalu besar (~144-bit), namun
-Fermat Factorization bisa memecahnya dalam hitungan milidetik.
+[KENAPA TEKNIK INI]
+Jika p dan q berdekatan, n bisa ditulis sebagai n = a^2 - b^2 = (a-b)(a+b)
+dengan a dekat sekali dengan sqrt(n) dan b kecil. Mulai dari a = isqrt(n)+1
+sampai a^2 - n jadi kuadrat sempurna, maka p = a - b dan q = a + b.
 
---- KONSEP & CARA MENEMUKAN p DAN q ---
-Setiap bilangan ganjil n = p * q dapat ditulis sebagai selisih dua kuadrat:
-  n = a^2 - b^2 = (a - b)(a + b)
-dengan:
-  a = (p + q) / 2   (titik tengah antara p dan q, sangat dekat dengan sqrt(n))
-  b = (q - p) / 2   (setengah jarak antara p dan q, nilainya kecil)
+[ARTI COMMAND / PAYLOAD]
+- math.isqrt(n) + 1 : Titik awal tebakan a (pembulatan ke atas akar kuadrat n)
+- b*b == a*a - n    : Cek apakah selisihnya kuadrat sempurna untuk dapat b
+- to_bytes(..., 'big') : Ubah integer hasil dekripsi RSA kembali ke teks ASCII
 
-Langkah algoritma:
-1. Mulai dari a = ceil(sqrt(n))  (atau math.isqrt(n) + 1).
-2. Hitung b2 = a^2 - n.
-3. Cek apakah b2 adalah kuadrat sempurna (b = isqrt(b2); b * b == b2).
-   Jika belum, naikkan a = a + 1 dan ulangi.
-4. Jika sudah ketemu, langsung didapat:
-   p = a - b   dan   q = a + b
-   (Pada soal ini ketemu di a = 4722366482869645216560, b = 2003)
-
---- LANJUT DEKRIPSI RSA ---
-1. Hitung totient : phi = (p - 1) * (q - 1)
-2. Hitung privkey : d = pow(e, -1, phi)
-3. Dekripsi       : m = pow(c, d, n) -> ubah integer ke bytes (to_bytes)
-
->>> PAYLOAD / COMMAND <<<
+[COMMAND / PAYLOAD]
 python3 rsa_auto.py --file soal_2_fermat.txt
 
-# Atau manual dengan Python one-liner:
-python3 -c "import math; n=22300745198530623168585433486525689294221591; e=65537; c=880002450604659761502662805582085486600923; a=math.isqrt(n)+1; exec('while math.isqrt(a*a-n)**2 != a*a-n: a+=1'); b=math.isqrt(a*a-n); p,q=a-b,a+b; d=pow(e,-1,(p-1)*(q-1)); m=pow(c,d,n); print(m.to_bytes((m.bit_length()+7)//8,'big').decode())"
-
->>> FLAG <<<
+[FLAG]
 LKS{fermat_dekat}
