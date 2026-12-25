@@ -12,8 +12,8 @@ class CryptoTCPHandler(socketserver.StreamRequestHandler):
         chals = open(chals_path, "r", encoding="utf-8").read() if os.path.isfile(chals_path) else "challenges.txt belum ada."
         wordlist = open(wordlist_path, "r", encoding="utf-8").read() if os.path.isfile(wordlist_path) else ""
 
-        self.wfile.write(b"=== LAB 3: CRYPTOGRAPHY LKS KABUPATEN (TCP SERVICE) ===\n")
-        self.wfile.write(b"Ketik 'soal' untuk melihat soal, 'wordlist' untuk wordlist MD5, atau 'exit' untuk keluar.\n")
+        self.wfile.write(b"=== LAB 3: CRYPTOGRAPHY — SCL ARENA (TCP SERVICE) ===\n")
+        self.wfile.write(b"Format Flag: SCL{...} | Ketik 'soal', 'wordlist', atau 'exit'.\n")
         while True:
             self.wfile.write(b"\ncrypto> ")
             self.wfile.flush()

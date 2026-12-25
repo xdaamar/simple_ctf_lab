@@ -15,7 +15,7 @@ def ask(prompt: str, valid_answers: list[str]) -> bool:
 
 def main():
     print("=" * 60)
-    print(" SIMULATOR AUDIT HARDENING LINUX - LKS KABUPATEN SMK")
+    print(" SIMULATOR AUDIT HARDENING LINUX — SCL ARENA")
     print("=" * 60)
     print(f"Periksa 5 file konfigurasi di: {CONF_DIR}")
     print("Jawab 5 pertanyaan audit berikut untuk mendapatkan flag HRD-01.\n")
@@ -54,7 +54,7 @@ def main():
     print("\n" + "-" * 60)
     if score == 5:
         print("SEMPURNA! Semua 5 temuan hardening berhasil diidentifikasi!")
-        print("Flag HRD-01: LKS{hardening_linux_amankan_server}")
+        print("Flag HRD-01: SCL{hardening_linux_amankan_server}")
     else:
         print(f"Skor kamu: {score}/5. Perbaiki jawaban yang masih salah untuk membuka flag.")
 

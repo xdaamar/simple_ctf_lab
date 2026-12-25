@@ -5,7 +5,14 @@ import socketserver
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 CHAL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "challenges")
-FILES = ["banner_lks.png", "bukti_foto.png", "auth_traffic.log"]
+FILES = [
+    "banner_scl.png",
+    "bukti_foto.png",
+    "auth_traffic.log",
+    "broken_logo.png",
+    "capture_scl.pcap",
+    "usb_image.raw",
+]
 
 
 class ForensicsHandler(BaseHTTPRequestHandler):

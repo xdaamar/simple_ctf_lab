@@ -224,15 +224,15 @@ CHALLENGE_BRIEFS = {
     "WEB-10": {"module": "web", "brief": "Template engine di /ssti mengevaluasi ekspresi {{ ... }}. Uji dengan {{7*7}} lalu baca variabel config.", "path": "/ssti?name=LKS"},
     "WEB-11": {"module": "web", "brief": "Manfaatkan fitur preview ?url= di /fetch untuk mengakses http://127.0.0.1/internal_admin (SSRF).", "path": "/fetch?url=http://example.com"},
     "WEB-12": {"module": "web", "brief": "Endpoint /admin_api menolak GET eksternal. Bypass dengan header X-Forwarded-For: 127.0.0.1 atau ubah method ke POST.", "path": "/admin_api"},
-    "FOR-01": {"module": "forensics", "brief": "Analisis metadata/strings pada file banner_lks.png untuk menemukan flag tersembunyi.", "download": "/download?file=02_forensics/challenges/banner_lks.png"},
+    "FOR-01": {"module": "forensics", "brief": "Analisis metadata/strings pada file banner_scl.png untuk menemukan flag tersembunyi.", "download": "/download?file=02_forensics/challenges/banner_scl.png"},
     "FOR-02": {"module": "forensics", "brief": "File bukti_foto.png ditempeli arsip ZIP di bagian belakang (file carving / binwalk / signature PK).", "download": "/download?file=02_forensics/challenges/bukti_foto.png"},
     "FOR-03": {"module": "forensics", "brief": "Analisis file log auth_traffic.log untuk menemukan payload HTTP plaintext yang bocor.", "download": "/download?file=02_forensics/challenges/auth_traffic.log"},
     "FOR-04": {"module": "forensics", "brief": "Header PNG pada broken_logo.png rusak (XXXX). Perbaiki magic bytes-nya atau cek chunk PNG-nya.", "download": "/download?file=02_forensics/challenges/broken_logo.png"},
-    "FOR-05": {"module": "forensics", "brief": "Buka file capture_lks.pcap di Wireshark / tshark untuk mencari trafik HTTP plaintext yang membocorkan flag.", "download": "/download?file=02_forensics/challenges/capture_lks.pcap"},
+    "FOR-05": {"module": "forensics", "brief": "Buka file capture_scl.pcap di Wireshark / tshark untuk mencari trafik HTTP plaintext yang membocorkan flag.", "download": "/download?file=02_forensics/challenges/capture_scl.pcap"},
     "FOR-06": {"module": "forensics", "brief": "Lakukan file carving pada usb_image.raw (binwalk -e / foremost) untuk mengekstrak PNG tersembunyi.", "download": "/download?file=02_forensics/challenges/usb_image.raw"},
     "CRY-01": {"module": "crypto", "brief": "Decode pesan Base64 lalu geser hurufnya dengan ROT13 (cek detail soal di tab Cryptography atau via nc)."},
-    "CRY-02": {"module": "crypto", "brief": "Ciphertext hex di-XOR dengan 1 byte key (0..255). Brute-force dengan Python dan cari awalan 'LKS{'."},
-    "CRY-03": {"module": "crypto", "brief": "Crack hash MD5 menggunakan wordlist.txt, lalu format hasilnya menjadi LKS{password}."},
+    "CRY-02": {"module": "crypto", "brief": "Ciphertext hex di-XOR dengan 1 byte key (0..255). Brute-force dengan Python dan cari awalan 'SCL{'."},
+    "CRY-03": {"module": "crypto", "brief": "Crack hash MD5 menggunakan wordlist.txt, lalu format hasilnya menjadi SCL{password}."},
     "CRY-04": {"module": "crypto", "brief": "Faktorkan n menjadi p dan q, hitung d = pow(e, -1, phi), lalu dekripsi array ciphertext RSA."},
     "CRY-05": {"module": "crypto", "brief": "Nilai n besar (512-bit), tapi e = 3 dan pesan pendek (m^3 < n). Cari akar pangkat 3 dari ciphertext."},
     "CRY-06": {"module": "crypto", "brief": "Prima p dan q nilainya berdekatan. Gunakan Fermat Factorization untuk memecah n lalu dekripsi RSA."},
@@ -319,7 +319,7 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
             <form method="POST" action="/submit" class="inline-form">
               <input type="hidden" name="tab" value="{html.escape(active_tab)}">
               <input type="hidden" name="cid" value="{cid}">
-              <input name="flag" placeholder="LKS{{...}}" required>
+              <input name="flag" placeholder="SCL{{...}}" required>
               <button type="submit" class="btn btn-primary btn-sm">Submit</button>
             </form>"""
 
@@ -340,7 +340,7 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
     pwn_cards = "".join(challenge_card(c) for c in ["PWN-01", "PWN-02", "PWN-03"])
     audit_score = sum(1 for v in AUDIT_STATE.values() if v["ok"] is True)
     if audit_score == len(AUDIT_QUESTIONS) and not hrd_result:
-        hrd_result = "SEMPURNA (5/5)! Flag HRD-01: LKS{hardening_linux_amankan_server}"
+        hrd_result = "SEMPURNA (5/5)! Flag HRD-01: SCL{hardening_linux_amankan_server}"
 
     audit_rows = []
     for qkey, _, qlabel in AUDIT_QUESTIONS:
@@ -448,7 +448,7 @@ def render_page(flash_msg: str = "", flash_ok: bool = True, active_tab: str = "a
     </div>
     <form method="POST" action="/submit" class="inline-form" style="margin-top: 14px;">
       <input type="hidden" name="tab" value="{html.escape(active_tab)}">
-      <input name="flag" placeholder="Quick Submit Flag: LKS{{...}}" style="flex:1; min-width:240px;" required>
+      <input name="flag" placeholder="Quick Submit Flag: SCL{{...}}" style="flex:1; min-width:240px;" required>
       <button type="submit" class="btn btn-primary">Submit Flag</button>
     </form>
   </header>
@@ -639,7 +639,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 score = sum(1 for v in AUDIT_STATE.values() if v["ok"] is True)
                 qnum = qkey.replace("q", "")
                 if score == len(AUDIT_QUESTIONS):
-                    hrd = "SEMPURNA (5/5)! Flag HRD-01: LKS{hardening_linux_amankan_server}"
+                    hrd = "SEMPURNA (5/5)! Flag HRD-01: SCL{hardening_linux_amankan_server}"
                     self.send_html(render_page(flash_msg="Audit Hardening 5/5 benar! Cek flag HRD-01 di kotak hijau.", flash_ok=True, active_tab=tab, hrd_result=hrd))
                 elif is_ok:
                     self.send_html(render_page(flash_msg=f"Pertanyaan {qnum} BENAR! (Progres: {score}/{len(AUDIT_QUESTIONS)})", flash_ok=True, active_tab=tab))

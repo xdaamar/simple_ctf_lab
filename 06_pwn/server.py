@@ -3,9 +3,9 @@ import ctypes
 import re
 import socketserver
 
-FLAG_PWN01 = "LKS{bof_overwrite_variabel_admin}"
-FLAG_PWN02 = "LKS{integer_overflow_beli_flag}"
-FLAG_PWN03 = "LKS{format_string_bocor_stack}"
+FLAG_PWN01 = "SCL{bof_overwrite_variabel_admin}"
+FLAG_PWN02 = "SCL{integer_overflow_beli_flag}"
+FLAG_PWN03 = "SCL{format_string_bocor_stack}"
 
 
 class PwnTCPHandler(socketserver.StreamRequestHandler):

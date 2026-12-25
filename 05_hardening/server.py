@@ -12,7 +12,7 @@ class HardeningTCPHandler(socketserver.StreamRequestHandler):
         self.wfile.flush()
 
     def handle(self):
-        self.send_str("=== LAB 5: LINUX HARDENING AUDIT (REMOTE TCP) ===\n")
+        self.send_str("=== LAB 5: LINUX HARDENING AUDIT — SCL ARENA (REMOTE TCP) ===\n")
         self.send_str("Perintah: 'list', 'cat <nama_file>', 'audit', 'exit'\n")
         while True:
             self.send_str("\nhardening> ")
@@ -53,7 +53,7 @@ class HardeningTCPHandler(socketserver.StreamRequestHandler):
                     else:
                         self.send_str("[SALAH]\n")
                 if score == 5:
-                    self.send_str("\nSEMPURNA (5/5)! Flag HRD-01: LKS{hardening_linux_amankan_server}\n")
+                    self.send_str("\nSEMPURNA (5/5)! Flag HRD-01: SCL{hardening_linux_amankan_server}\n")
                 else:
                     self.send_str(f"\nSkor: {score}/5. Ketik 'audit' lagi untuk mencoba ulang.\n")
             else:

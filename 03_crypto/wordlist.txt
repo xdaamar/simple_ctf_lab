@@ -3,8 +3,8 @@ admin123
 password
 qwerty
 indonesia
-smkhebat
-smkbisa2026
+sclmaster
+cyberarena2026
 cybersecurity
-lks2026
-tkj123
+pentest2026
+rootadmin
