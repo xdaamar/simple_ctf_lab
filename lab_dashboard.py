@@ -45,7 +45,7 @@ MODULES = {
         "title": "Web Exploitation",
         "short": "OWASP Top 10 & Web Apps",
         "accent": "#FF6B6B",
-        "icon": "🌐",
+        "icon": "fi-br-globe",
         "story": (
             "Tim Red Team menerima laporan bahwa 12 layanan web milik klien korporat memiliki "
             "berbagai celah keamanan kritis—mulai dari SQL Injection, IDOR, JWT bypass, hingga SSRF. "
@@ -57,7 +57,7 @@ MODULES = {
         "title": "Digital Forensics",
         "short": "Metadata, PCAP & Carving",
         "accent": "#38BDF8",
-        "icon": "🔍",
+        "icon": "fi-br-search",
         "story": (
             "Setelah insiden kebocoran data, tim Incident Response berhasil menyita 6 barang bukti digital: "
             "gambar PNG, file log server, rekaman paket PCAP, hingga raw disk image. "
@@ -69,7 +69,7 @@ MODULES = {
         "title": "Cryptography",
         "short": "Encoding, XOR, MD5 & RSA",
         "accent": "#FFE600",
-        "icon": "🔐",
+        "icon": "fi-br-key",
         "story": (
             "Kami mencegat 7 pesan terenkripsi yang dikirim oleh kelompok penyerang menggunakan "
             "encoding berlapis, XOR, hash MD5 lemah, dan implementasi RSA yang cacat (n kecil, e=3, Fermat, Pollard's Rho). "
@@ -81,7 +81,7 @@ MODULES = {
         "title": "Reverse Engineering",
         "short": "Logic & Obfuscation Analysis",
         "accent": "#C084FC",
-        "icon": "⚙️",
+        "icon": "fi-br-settings",
         "story": (
             "Dua program misterius ditemukan di workstation tersangka: sebuah validator serial key "
             "dan sebuah skrip encoder berantai. Nyalakan server untuk mengunduh file dan bongkar logika "
@@ -93,7 +93,7 @@ MODULES = {
         "title": "Linux Hardening",
         "short": "Blue Team & Server Audit",
         "accent": "#34D399",
-        "icon": "🛡️",
+        "icon": "fi-br-shield-check",
         "story": (
             "Sebuah server produksi Linux diduga memiliki miskonfigurasi fatal dan backdoor tersembunyi. "
             "Sebagai Blue Team Analyst, aktifkan Audit Service lalu periksa 5 file konfigurasi sistem "
@@ -105,7 +105,7 @@ MODULES = {
         "title": "Binary Exploitation",
         "short": "BOF, Int Overflow & Format String",
         "accent": "#FB923C",
-        "icon": "💥",
+        "icon": "fi-br-bug",
         "story": (
             "Tiga layanan legacy C masih berjalan di jaringan internal tanpa proteksi memori modern. "
             "Pelajari source code C yang bocor, nyalakan PWN TCP Service, lalu eksploitasi stack buffer, "
@@ -495,6 +495,7 @@ DASHBOARD_CSS = """
   }
   code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
   a { color: inherit; }
+  i.fi { display: inline-flex; align-items: center; justify-content: center; line-height: 1; vertical-align: middle; }
 
   .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
 
@@ -542,7 +543,7 @@ DASHBOARD_CSS = """
   .nb-input:focus { background: #FFFFFF; box-shadow: 3px 3px 0 #111111; }
 
   .pill {
-    display: inline-block;
+    display: inline-flex; align-items: center; gap: 5px;
     padding: 3px 10px;
     border: 2px solid #111111;
     border-radius: 99px;
@@ -592,12 +593,8 @@ DASHBOARD_CSS = """
   .alert-ok { background: #BBF7D0; }
   .alert-err { background: #FECACA; }
 
-  /* Score & Quick Submit Bar */
-  .stats-grid {
-    display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; margin-bottom: 24px;
-  }
-  @media (max-width: 800px) { .stats-grid { grid-template-columns: 1fr; } }
-  .stats-box { padding: 18px 20px; }
+  /* Score Bar */
+  .stats-box { padding: 18px 22px; margin-bottom: 24px; }
   .pbar-wrap {
     height: 18px; background: #E2E8F0; border: 2.5px solid #111111;
     border-radius: 99px; overflow: hidden; margin: 10px 0 8px;
@@ -662,7 +659,10 @@ DASHBOARD_CSS = """
     border-radius: 14px;
     padding: 26px 28px;
   }
-  .ice-icon { font-size: 2.5rem; margin-bottom: 6px; }
+  .ice-icon {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    font-size: 2rem; color: #0284C7; margin-bottom: 10px;
+  }
   .ice-box h3 { margin: 0 0 8px; color: #0C4A6E; font-size: 1.25rem; font-weight: 900; }
   .ice-box p { margin: 0 0 18px; color: #334155; font-size: 0.92rem; line-height: 1.55; }
 
@@ -722,6 +722,7 @@ def base_layout(title: str, content: str, flash_msg: str = "", flash_ok: bool = 
   <title>{html.escape(title)} — SCL Arena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-bold-rounded/css/uicons-bold-rounded.css">
   <style>{DASHBOARD_CSS}</style>
 </head>
 <body>
@@ -735,9 +736,9 @@ def base_layout(title: str, content: str, flash_msg: str = "", flash_ok: bool = 
       </div>
     </a>
     <div class="top-right">
-      <span class="pill pill-flag">Flag Format: SCL{{...}}</span>
-      <span class="pill" style="background:#E0E7FF;">{len(solved)}/{len(check_flag.CHALLENGES)} Solved &bull; {earned_pts}/{total_pts} pts</span>
-      <a class="nb-btn nb-btn-sm" href="/">Home</a>
+      <span class="pill pill-flag"><i class="fi fi-br-flag"></i> Format: SCL{{...}}</span>
+      <span class="pill" style="background:#E0E7FF;"><i class="fi fi-br-check"></i> {len(solved)}/{len(check_flag.CHALLENGES)} Solved &bull; {earned_pts}/{total_pts} pts</span>
+      <a class="nb-btn nb-btn-sm" href="/"><i class="fi fi-br-home"></i> Home</a>
     </div>
   </header>
   {flash_html}
@@ -762,14 +763,14 @@ def render_home(flash_msg: str = "", flash_ok: bool = True) -> bytes:
         running = is_engine_running(mod_key)
         eng = ENGINES[mod_key]
         status_pill = (
-            f'<span class="pill pill-run">RUNNING :{eng["port"]}</span>'
+            f'<span class="pill pill-run"><i class="fi fi-br-play"></i> RUNNING :{eng["port"]}</span>'
             if running
-            else '<span class="pill pill-ice">❄️ FROZEN</span>'
+            else '<span class="pill pill-ice"><i class="fi fi-br-snowflake"></i> FROZEN</span>'
         )
         cards.append(f"""
         <div class="nb-card cat-card">
           <div class="cat-strip" style="background:{mod['accent']};">
-            <span class="cat-icon">{mod['icon']}</span>
+            <span class="cat-icon"><i class="fi {mod['icon']}"></i></span>
             {status_pill}
           </div>
           <div class="cat-body">
@@ -785,31 +786,19 @@ def render_home(flash_msg: str = "", flash_ok: bool = True) -> bytes:
         </div>""")
 
     body = f"""
-    <div class="stats-grid">
-      <div class="nb-card stats-box">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong>PROGRES ARENA ({pct}%)</strong>
-          <form method="POST" action="/reset" onsubmit="return confirm('Reset semua progres flag & audit?')">
-            <input type="hidden" name="redirect" value="/">
-            <button type="submit" class="nb-btn nb-btn-sm">Reset Skor</button>
-          </form>
-        </div>
-        <div class="pbar-wrap"><div class="pbar-fill" style="width:{pct}%;"></div></div>
-        <div style="font-size:0.82rem; color:#475569;">
-          Kali Linux Target IP: <code>{html.escape(kali_ip)}</code> &bull; Semua flag berformat <code>SCL{{...}}</code>
-        </div>
-      </div>
-
-      <div class="nb-card stats-box" style="background:#FFFBEB;">
-        <strong>QUICK SUBMIT FLAG</strong>
-        <form method="POST" action="/submit" class="inline-form" style="margin-top:10px;">
+    <div class="nb-card stats-box">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <strong>PROGRES ARENA ({pct}%)</strong>
+        <form method="POST" action="/reset" onsubmit="return confirm('Reset semua progres flag & audit?')">
           <input type="hidden" name="redirect" value="/">
-          <input class="nb-input" name="flag" placeholder="SCL{{...}}" style="flex:1; min-width:180px;" required>
-          <button type="submit" class="nb-btn nb-btn-yellow">Submit</button>
+          <button type="submit" class="nb-btn nb-btn-sm"><i class="fi fi-br-rotate-left"></i> Reset Skor</button>
         </form>
-        <div style="font-size:0.78rem; color:#64748B; margin-top:8px;">
-          Pilih salah satu kategori lab di bawah, lalu klik <b>Start Lab</b> untuk mencairkan akses.
-        </div>
+      </div>
+      <div class="pbar-wrap"><div class="pbar-fill" style="width:{pct}%;"></div></div>
+      <div style="font-size:0.84rem; color:#475569; display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+        <span><i class="fi fi-br-terminal"></i> Kali Linux Target IP: <code>{html.escape(kali_ip)}</code></span>
+        <span><i class="fi fi-br-flag"></i> Format Flag: <code>SCL{{...}}</code></span>
+        <span><i class="fi fi-br-snowflake"></i> Pilih kategori di bawah lalu klik <b>Start Lab</b> untuk membuka akses.</span>
       </div>
     </div>
 
@@ -834,9 +823,9 @@ def render_category(mod_key: str, flash_msg: str = "", flash_ok: bool = True, hr
     ip_opts = "".join(f'<option value="{ip}">' for ip in ["0.0.0.0"] + host_ips)
 
     status_pill = (
-        f'<span class="pill pill-run">RUNNING ({html.escape(eng["host"])}:{eng["port"]})</span>'
+        f'<span class="pill pill-run"><i class="fi fi-br-play"></i> RUNNING ({html.escape(eng["host"])}:{eng["port"]})</span>'
         if running
-        else '<span class="pill pill-ice">❄️ FROZEN / LOCKED</span>'
+        else '<span class="pill pill-ice"><i class="fi fi-br-snowflake"></i> FROZEN / LOCKED</span>'
     )
 
     tiles = []
@@ -845,7 +834,7 @@ def render_category(mod_key: str, flash_msg: str = "", flash_ok: bool = True, hr
         meta = CHALLENGE_META[cid]
         is_done = cid in solved
         diff_cls = {"EASY": "pill-easy", "MEDIUM": "pill-med", "HARD": "pill-hard"}.get(meta["diff"], "pill-easy")
-        done_pill = '<span class="pill pill-solved">✔ SOLVED</span>' if is_done else f'<span class="pill {diff_cls}">{meta["diff"]}</span>'
+        done_pill = '<span class="pill pill-solved"><i class="fi fi-br-check"></i> SOLVED</span>' if is_done else f'<span class="pill {diff_cls}">{meta["diff"]}</span>'
         tiles.append(f"""
         <a class="nb-card chal-tile {'is-done' if is_done else ''}" href="/challenge/{cid}">
           <div>
@@ -868,24 +857,24 @@ def render_category(mod_key: str, flash_msg: str = "", flash_ok: bool = True, hr
         crypto_txt = html.escape(read_text("03_crypto/challenges.txt"))
         extra_panel = f"""
         <details open>
-          <summary>📄 Lihat Soal Lengkap: 03_crypto/challenges.txt</summary>
+          <summary><i class="fi fi-br-document"></i> Lihat Soal Lengkap: 03_crypto/challenges.txt</summary>
           <pre>{crypto_txt}</pre>
         </details>"""
     elif mod_key == "re":
         vault_py = html.escape(read_text("04_re_misc/vault_check.py"))
         decoder_py = html.escape(read_text("04_re_misc/decoder_mystery.py"))
         extra_panel = f"""
-        <details><summary>📄 Source Code: 04_re_misc/vault_check.py</summary><pre>{vault_py}</pre></details>
-        <details><summary>📄 Source Code: 04_re_misc/decoder_mystery.py</summary><pre>{decoder_py}</pre></details>"""
+        <details><summary><i class="fi fi-br-document"></i> Source Code: 04_re_misc/vault_check.py</summary><pre>{vault_py}</pre></details>
+        <details><summary><i class="fi fi-br-document"></i> Source Code: 04_re_misc/decoder_mystery.py</summary><pre>{decoder_py}</pre></details>"""
     elif mod_key == "pwn":
         pwn_c = html.escape(read_text("06_pwn/vuln_source.c"))
         extra_panel = f"""
-        <details open><summary>📄 Referensi C Source: 06_pwn/vuln_source.c</summary><pre>{pwn_c}</pre></details>"""
+        <details open><summary><i class="fi fi-br-document"></i> Referensi C Source: 06_pwn/vuln_source.c</summary><pre>{pwn_c}</pre></details>"""
     elif mod_key == "hardening":
         dk_status = docker_status()
         cfg_files = ["sshd_config", "sudoers", "crontab", "ufw_status.txt", "passwd_info.txt"]
         cfg_blocks = "".join(
-            f"<details><summary>📄 {cf}</summary><pre>{html.escape(read_text(f'05_hardening/server_configs/{cf}'))}</pre></details>"
+            f'<details><summary><i class="fi fi-br-document"></i> {cf}</summary><pre>{html.escape(read_text(f"05_hardening/server_configs/{cf}"))}</pre></details>'
             for cf in cfg_files
         )
         audit_score = sum(1 for v in AUDIT_STATE.values() if v["ok"] is True)
@@ -942,14 +931,14 @@ def render_category(mod_key: str, flash_msg: str = "", flash_ok: bool = True, hr
         ice_overlay = f"""
         <div class="ice-overlay">
           <div class="ice-box">
-            <div class="ice-icon">❄️ 🔒</div>
+            <div class="ice-icon"><i class="fi fi-br-snowflake"></i><i class="fi fi-br-lock"></i></div>
             <h3>LAB TERKUNCI ES (FROZEN)</h3>
             <p>Engine <b>{html.escape(eng['label'])}</b> belum dinyalakan. Klik tombol di bawah untuk mencairkan es dan membuka seluruh challenge di kategori ini!</p>
             <form method="POST" action="/engine">
               <input type="hidden" name="redirect" value="/lab/{mod_key}">
               <input type="hidden" name="key" value="{mod_key}">
               <input type="hidden" name="action" value="start">
-              <button type="submit" class="nb-btn nb-btn-blue">⚡ Start Lab &amp; Cairkan Es</button>
+              <button type="submit" class="nb-btn nb-btn-blue"><i class="fi fi-br-bolt"></i> Start Lab &amp; Cairkan Es</button>
             </form>
           </div>
         </div>"""
@@ -961,7 +950,7 @@ def render_category(mod_key: str, flash_msg: str = "", flash_ok: bool = True, hr
 
     <div class="nb-card" style="overflow:hidden; margin-bottom:20px;">
       <div style="background:{mod['accent']}; border-bottom:3px solid #111; padding:18px 22px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-        <h1 style="margin:0; font-size:1.55rem; font-weight:900;">{mod['icon']} {html.escape(mod['title'])}</h1>
+        <h1 style="margin:0; font-size:1.55rem; font-weight:900; display:flex; align-items:center; gap:10px;"><i class="fi {mod['icon']}"></i> {html.escape(mod['title'])}</h1>
         {status_pill}
       </div>
       <div style="padding:18px 22px;">
@@ -972,7 +961,7 @@ def render_category(mod_key: str, flash_msg: str = "", flash_ok: bool = True, hr
     <div class="nb-card engine-panel">
       <div>
         <div style="font-weight:800;">Engine Control: {html.escape(eng['label'])}</div>
-        <div style="font-size:0.84rem; color:#475569; margin-top:4px;">Kali Linux Target: <code>{html.escape(kali_cmd)}</code></div>
+        <div style="font-size:0.84rem; color:#475569; margin-top:4px;"><i class="fi fi-br-terminal"></i> Kali Linux Target: <code>{html.escape(kali_cmd)}</code></div>
       </div>
       <form method="POST" action="/engine" class="inline-form">
         <input type="hidden" name="redirect" value="/lab/{mod_key}">
@@ -984,7 +973,7 @@ def render_category(mod_key: str, flash_msg: str = "", flash_ok: bool = True, hr
         <label style="font-size:0.82rem; font-weight:700;">Port:</label>
         <input class="nb-input" name="port" value="{eng['port']}" style="width:78px;" {'disabled' if running else ''}>
         <button type="submit" class="nb-btn {'nb-btn-red' if running else 'nb-btn-green'}">
-          {'■ Stop Lab' if running else '▶ Start Lab'}
+          {'<i class="fi fi-br-stop"></i> Stop Lab' if running else '<i class="fi fi-br-play"></i> Start Lab'}
         </button>
       </form>
     </div>
@@ -1021,14 +1010,14 @@ def render_challenge(cid: str, flash_msg: str = "", flash_ok: bool = True) -> by
         </div>
         <div class="ice-overlay" style="position:relative; min-height:340px;">
           <div class="ice-box">
-            <div class="ice-icon">❄️ 🔒</div>
+            <div class="ice-icon"><i class="fi fi-br-snowflake"></i><i class="fi fi-br-lock"></i></div>
             <h3>MISI {cid} MASIH TERKUNCI ES</h3>
             <p>Nyalakan <b>{html.escape(eng['label'])}</b> terlebih dahulu sebelum mengakses target atau mengunduh file misi ini.</p>
             <form method="POST" action="/engine">
               <input type="hidden" name="redirect" value="/challenge/{cid}">
               <input type="hidden" name="key" value="{mod_key}">
               <input type="hidden" name="action" value="start">
-              <button type="submit" class="nb-btn nb-btn-blue">⚡ Start Lab &amp; Buka Misi</button>
+              <button type="submit" class="nb-btn nb-btn-blue"><i class="fi fi-br-bolt"></i> Start Lab &amp; Buka Misi</button>
             </form>
           </div>
         </div>"""
@@ -1043,30 +1032,30 @@ def render_challenge(cid: str, flash_msg: str = "", flash_ok: bool = True) -> by
     if "path" in meta:
         url = f"http://{browser_ip}:{eng['port']}{meta['path']}"
         site_label = meta.get("site", "Target Website")
-        actions.append(f'<a class="nb-btn nb-btn-yellow" href="{url}" target="_blank">🚀 Buka {html.escape(site_label)} &nearr;</a>')
+        actions.append(f'<a class="nb-btn nb-btn-yellow" href="{url}" target="_blank"><i class="fi fi-br-rocket-lunch"></i> Buka {html.escape(site_label)} <i class="fi fi-br-arrow-up-right-from-square"></i></a>')
     if "download" in meta:
-        actions.append(f'<a class="nb-btn nb-btn-blue" href="{meta["download"]}">⬇ Download File Soal</a>')
+        actions.append(f'<a class="nb-btn nb-btn-blue" href="{meta["download"]}"><i class="fi fi-br-download"></i> Download File Soal</a>')
     if mod_key in ("crypto", "pwn", "hardening"):
-        actions.append(f'<span class="pill" style="background:#F1F5F9; padding:8px 14px; font-size:0.84rem;">TCP: <code>nc {html.escape(target_ip)} {eng["port"]}</code></span>')
+        actions.append(f'<span class="pill" style="background:#F1F5F9; padding:8px 14px; font-size:0.84rem;"><i class="fi fi-br-terminal"></i> TCP: <code>nc {html.escape(target_ip)} {eng["port"]}</code></span>')
     if mod_key == "hardening":
-        actions.append('<a class="nb-btn nb-btn-green" href="/lab/hardening">Buka Panel Audit 1/1 &rarr;</a>')
+        actions.append('<a class="nb-btn nb-btn-green" href="/lab/hardening"><i class="fi fi-br-shield-check"></i> Buka Panel Audit 1/1 &rarr;</a>')
 
     submit_block = (
-        '<div class="alert alert-ok" style="margin:0;">✔ Challenge ini sudah berhasil kamu selesaikan!</div>'
+        '<div class="alert alert-ok" style="margin:0;"><i class="fi fi-br-check"></i> Challenge ini sudah berhasil kamu selesaikan!</div>'
         if is_done
         else f"""
         <form method="POST" action="/submit" class="inline-form">
           <input type="hidden" name="redirect" value="/challenge/{cid}">
           <input type="hidden" name="cid" value="{cid}">
           <input class="nb-input" name="flag" placeholder="Masukkan flag format SCL{{...}}" style="flex:1; min-width:240px;" required>
-          <button type="submit" class="nb-btn nb-btn-green">🚩 Submit Flag</button>
+          <button type="submit" class="nb-btn nb-btn-green"><i class="fi fi-br-flag"></i> Submit Flag</button>
         </form>"""
     )
 
     body = f"""
     <div style="margin-bottom:14px; display:flex; gap:10px; flex-wrap:wrap;">
       <a class="nb-btn nb-btn-sm" href="/lab/{mod_key}">&larr; Kembali ke {html.escape(mod['title'])}</a>
-      <a class="nb-btn nb-btn-sm" href="/">Semua Kategori</a>
+      <a class="nb-btn nb-btn-sm" href="/"><i class="fi fi-br-home"></i> Semua Kategori</a>
     </div>
 
     <div class="nb-card" style="overflow:hidden; margin-bottom:20px;">
@@ -1078,16 +1067,16 @@ def render_challenge(cid: str, flash_msg: str = "", flash_ok: bool = True) -> by
         <div style="display:flex; gap:8px; align-items:center;">
           <span class="pill {diff_cls}">{meta['diff']}</span>
           <span class="pill" style="background:#FFFFFF;">{pts} PTS</span>
-          {'<span class="pill pill-solved">✔ SOLVED</span>' if is_done else ''}
+          {'<span class="pill pill-solved"><i class="fi fi-br-check"></i> SOLVED</span>' if is_done else ''}
         </div>
       </div>
 
       <div class="story-card" style="margin-bottom:0;">
         <div style="font-weight:800; font-size:0.82rem; color:#64748B; letter-spacing:0.6px; text-transform:uppercase;">Mission Briefing</div>
         <p class="story-text">{html.escape(meta['story'])}</p>
-        <div style="background:#FFFBEB; border:2px solid #111; border-radius:8px; padding:10px 14px; font-size:0.86rem; margin-bottom:20px;">
-          <b>🚩 Format Flag:</b> <code>SCL{{...}}</code> &nbsp;|&nbsp;
-          <b>🌐 Target Kali:</b> <code>{html.escape(eng['kali_hint'].format(ip=target_ip, port=eng['port']))}</code>
+        <div style="background:#FFFBEB; border:2px solid #111; border-radius:8px; padding:10px 14px; font-size:0.86rem; margin-bottom:20px; display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
+          <span><i class="fi fi-br-flag"></i> <b>Format Flag:</b> <code>SCL{{...}}</code></span>
+          <span><i class="fi fi-br-terminal"></i> <b>Target Kali:</b> <code>{html.escape(eng['kali_hint'].format(ip=target_ip, port=eng['port']))}</code></span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:24px;">
           {''.join(actions)}
