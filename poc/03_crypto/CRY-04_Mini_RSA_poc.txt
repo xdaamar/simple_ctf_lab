@@ -11,7 +11,7 @@ private key d = pow(e, -1, phi), lalu dekripsi tiap angka dengan pow(c, d, n).
 - chr(pow(x, d, n)) : Dekripsi tiap angka ciphertext lalu ubah ke huruf ASCII
 
 [COMMAND / PAYLOAD]
-python3 -c "n,e=3233,17; c=[2726,597,2680,855,2412,1230,1632,119,690,1313,281,3179,745,119,1313,1830,1516]; p=[i for i in range(2,int(n**0.5)+1) if n%i==0][0]; q=n//p; d=pow(e,-1,(p-1)*(q-1)); print(''.join(chr(pow(x,d,n)) for x in c))"
+python3 -c "n,e=3233,17; c=[2680,641,2726,855,2412,1230,1632,119,690,1313,281,3179,745,119,1313,1830,1516]; p=[i for i in range(2,int(n**0.5)+1) if n%i==0][0]; q=n//p; d=pow(e,-1,(p-1)*(q-1)); print(''.join(chr(pow(x,d,n)) for x in c))"
 
 [FLAG]
-LKS{rsa_kecil_ez}
+SCL{rsa_kecil_ez}

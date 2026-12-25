@@ -1,4 +1,4 @@
-# Catatan & PoC Lab LKS Kabupaten
+# Catatan & PoC SCL Arena — Simple CTF Lab
 
 Kumpulan catatan teknik, payload, dan PoC lengkap untuk 6 modul pembelajaran:
 

@@ -14,4 +14,4 @@ binwalk -e bukti_foto.png
 cat _bukti_foto.png.extracted/rahasia.txt
 
 [FLAG]
-LKS{binwalk_zip_di_dalam_gambar}
+SCL{binwalk_zip_di_dalam_gambar}

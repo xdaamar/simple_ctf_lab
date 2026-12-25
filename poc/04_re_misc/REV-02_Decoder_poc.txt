@@ -11,7 +11,7 @@ dengan 0x05. (Bisa juga pakai RevForge menu [1] dengan operasi: ^0x05, +16).
 - ''.join(...)    : Gabungkan semua huruf dari loop (for v in d) jadi satu teks
 
 [COMMAND / PAYLOAD]
-python3 -c "d=[89,94,102,142,135,112,131,112,135,134,112,106,112,123,114,124,123,112,112,135,124,123,114,106,121,122,114,124,126,116,106,113,116,134,116,135,136]; print(''.join(chr((v-16)^0x05) for v in d))"
+python3 -c "d=[102,86,89,142,135,112,131,112,135,134,112,106,112,123,114,124,123,112,112,135,124,123,114,106,121,122,114,124,126,116,106,113,116,134,116,135,136]; print(''.join(chr((v-16)^0x05) for v in d))"
 
 [FLAG]
-LKS{reverse_engineering_logika_dasar}
+SCL{reverse_engineering_logika_dasar}

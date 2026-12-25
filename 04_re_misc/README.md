@@ -1,4 +1,4 @@
-# Modul 4: Reverse Engineering & Misc (LKS Kabupaten SMK)
+# Modul 4: Reverse Engineering & Misc (SCL Arena — Format Flag: SCL{...})
 
 Pada tingkat Kabupaten, soal Reverse Engineering umumnya menguji kemampuan membaca alur logika kode program (Python / C / ELF) untuk menemukan input atau kunci yang benar.
 

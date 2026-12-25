@@ -3,15 +3,15 @@
 [KENAPA TEKNIK INI]
 Plaintext di-XOR dengan 1 byte key (hanya 256 kemungkinan: 0..255). Karena
 ruang key sangat kecil, kita coba semua 256 key dengan Python lalu saring
-hasil yang berawalan "LKS{".
+hasil yang berawalan "SCL{".
 
 [ARTI COMMAND / PAYLOAD]
 - bytes.fromhex(...)   : Ubah string hex ciphertext menjadi deretan byte angka
 - x ^ k for x in b     : XOR setiap byte dengan kandidat key k (0..255)
-- startswith(b'LKS{')  : Ambil hanya hasil yang depannya cocok format flag
+- startswith(b'SCL{')  : Ambil hanya hasil yang depannya cocok format flag
 
 [COMMAND / PAYLOAD]
-python3 -c "b=bytes.fromhex('1611092122352805293b2e2f0538232e3f0538282f2e3f3c3528393f053f2027'); print([bytes(x^k for x in b).decode('latin-1') for k in range(256) if bytes(x^k for x in b).startswith(b'LKS{')])"
+python3 -c "b=bytes.fromhex('0919162122352805293b2e2f0538232e3f0538282f2e3f3c3528393f053f2027'); print([bytes(x^k for x in b).decode('latin-1') for k in range(256) if bytes(x^k for x in b).startswith(b'SCL{')])"
 
 [FLAG]
-LKS{xor_satu_byte_bruteforce_ez}
+SCL{xor_satu_byte_bruteforce_ez}

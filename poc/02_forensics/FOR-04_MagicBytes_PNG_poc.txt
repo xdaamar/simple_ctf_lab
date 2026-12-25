@@ -10,8 +10,8 @@ mengembalikan 4 byte pertama agar gambar bisa dibuka lagi.
 - b'\x89PNG' + d[4:]      : Ganti 4 byte awal yang rusak dengan magic bytes PNG asli
 
 [COMMAND / PAYLOAD]
-strings broken_logo.png | grep "LKS{"
+strings broken_logo.png | grep "SCL{"
 python3 -c "d=open('broken_logo.png','rb').read(); open('fixed.png','wb').write(b'\x89PNG'+d[4:])"
 
 [FLAG]
-LKS{fix_magic_bytes_png}
+SCL{fix_magic_bytes_png}

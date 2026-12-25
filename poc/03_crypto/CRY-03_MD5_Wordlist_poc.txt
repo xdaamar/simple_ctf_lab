@@ -11,7 +11,7 @@ cocokkan dengan target hash.
 - john --format=Raw-MD5        : Alternatif pakai John the Ripper di CPU (tanpa GPU/OpenCL)
 
 [COMMAND / PAYLOAD]
-python3 -c "import hashlib; h='406aaac10e2a09a3de0269a6f88c4d67'; print([w.strip() for w in open('wordlist.txt') if hashlib.md5(w.strip().encode()).hexdigest()==h])"
+python3 -c "import hashlib; h='95c692549f792dbd7c4c48df4f4f5eb8'; print([w.strip() for w in open('wordlist.txt') if hashlib.md5(w.strip().encode()).hexdigest()==h])"
 
 [FLAG]
-LKS{smkbisa2026}
+SCL{cyberarena2026}

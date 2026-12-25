@@ -10,7 +10,7 @@ di access log. Di baris ?payload=..., datanya cuma di-encode Base64.
 
 [COMMAND / PAYLOAD]
 grep "payload=" auth_traffic.log
-echo "dXNlcj1wYW5pdGlhJnRva2VuPUxLU3todHRwX3BsYWludGV4dF9sb2dfYm9jb3J9" | base64 -d
+echo "dXNlcj1hZG1pbl9vcHMmdG9rZW49U0NMe2h0dHBfcGxhaW50ZXh0X2xvZ19ib2Nvcn0=" | base64 -d
 
 [FLAG]
-LKS{http_plaintext_log_bocor}
+SCL{http_plaintext_log_bocor}

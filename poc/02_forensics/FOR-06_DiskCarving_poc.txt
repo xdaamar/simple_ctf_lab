@@ -11,7 +11,7 @@ mengekstrak gambar tersembunyi itu ke folder baru.
 
 [COMMAND / PAYLOAD]
 binwalk -e usb_image.raw
-strings _usb_image.raw.extracted/* | grep "LKS{"
+strings _usb_image.raw.extracted/* | grep "SCL{"
 
 [FLAG]
-LKS{carving_usb_image_sukses}
+SCL{carving_usb_image_sukses}

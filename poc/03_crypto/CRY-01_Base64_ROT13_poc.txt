@@ -9,7 +9,7 @@ harus dibalik (LIFO): decode Base64 dulu, baru geser balik ROT13.
 - tr 'A-Za-z' 'N-ZA-Mn-za-m'   : Geser setiap huruf 13 posisi (ROT13) ke huruf asli
 
 [COMMAND / PAYLOAD]
-echo "WVhGe2ViZzEzX3FuYV9vbmZyNjRfam5lemhjX3l4Zn0=" | base64 -d | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+echo "RlBZe2ViZzEzX3FuYV9vbmZyNjRfam5lemhjX2ZweX0=" | base64 -d | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 
 [FLAG]
-LKS{rot13_dan_base64_warmup_lks}
+SCL{rot13_dan_base64_warmup_scl}

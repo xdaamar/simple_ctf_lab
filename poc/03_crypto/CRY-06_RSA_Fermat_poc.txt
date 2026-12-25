@@ -14,4 +14,4 @@ sampai a^2 - n jadi kuadrat sempurna, maka p = a - b dan q = a + b.
 python3 rsa_auto.py --file soal_2_fermat.txt
 
 [FLAG]
-LKS{fermat_dekat}
+SCL{fermat_dekat}

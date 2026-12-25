@@ -1,4 +1,4 @@
-=== POC FOR-05 : Analisis PCAP Trafik Plaintext (capture_lks.pcap) ===
+=== POC FOR-05 : Analisis PCAP Trafik Plaintext (capture_scl.pcap) ===
 
 [KENAPA TEKNIK INI]
 File .pcap menyimpan rekaman paket jaringan. Karena paketnya memakai HTTP
@@ -10,8 +10,8 @@ atau strings.
 - -Y "http"        : Display filter agar hanya paket protokol HTTP yang tampil
 
 [COMMAND / PAYLOAD]
-tshark -r capture_lks.pcap -Y "http"
-strings capture_lks.pcap | grep "LKS{"
+tshark -r capture_scl.pcap -Y "http"
+strings capture_scl.pcap | grep "SCL{"
 
 [FLAG]
-LKS{pcap_wireshark_plaintext}
+SCL{pcap_wireshark_plaintext}

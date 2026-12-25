@@ -17,4 +17,4 @@ nc 192.168.56.1 8085
 # Jawab 1/1 di tab 5. Hardening pada Dashboard untuk membuka flag HRD-01.
 
 [FLAG]
-LKS{hardening_linux_amankan_server}
+SCL{hardening_linux_amankan_server}

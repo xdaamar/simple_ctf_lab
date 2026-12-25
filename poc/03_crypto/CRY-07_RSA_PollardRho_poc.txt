@@ -13,4 +13,4 @@ menemukan faktor p dengan cepat lewat deteksi siklus gcd(|x - y|, n).
 python3 rsa_auto.py --file soal_3_pollard_rho.txt
 
 [FLAG]
-LKS{rho_mantap}
+SCL{rho_mantap}

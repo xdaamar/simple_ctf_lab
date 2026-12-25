@@ -1,4 +1,4 @@
-# Modul 6: Binary Exploitation / PWN (LKS Kabupaten SMK)
+# Modul 6: Binary Exploitation / PWN (SCL Arena — Format Flag: SCL{...})
 
 Jalankan service TCP PWN (atau aktifkan lewat Dashboard):
 ```bash
