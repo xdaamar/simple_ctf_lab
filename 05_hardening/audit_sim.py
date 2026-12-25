@@ -1,6 +1,13 @@
 import os
+import sys
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(BASE_DIR)
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+import flag_engine
+
 CONF_DIR = os.path.join(BASE_DIR, "server_configs")
 
 
@@ -54,7 +61,7 @@ def main():
     print("\n" + "-" * 60)
     if score == 5:
         print("SEMPURNA! Semua 5 temuan hardening berhasil diidentifikasi!")
-        print("Flag HRD-01: SCL{hardening_linux_amankan_server}")
+        print(f"Flag HRD-01: {flag_engine.get_flag('HRD-01')}")
     else:
         print(f"Skor kamu: {score}/5. Perbaiki jawaban yang masih salah untuk membuka flag.")
 

@@ -1,8 +1,16 @@
 import argparse
 import os
 import socketserver
+import sys
 
-CONF_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "server_configs")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(BASE_DIR)
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+import flag_engine
+
+CONF_DIR = os.path.join(BASE_DIR, "server_configs")
 CFG_FILES = ["sshd_config", "sudoers", "crontab", "ufw_status.txt", "passwd_info.txt"]
 
 
@@ -53,7 +61,7 @@ class HardeningTCPHandler(socketserver.StreamRequestHandler):
                     else:
                         self.send_str("[SALAH]\n")
                 if score == 5:
-                    self.send_str("\nSEMPURNA (5/5)! Flag HRD-01: SCL{hardening_linux_amankan_server}\n")
+                    self.send_str(f"\nSEMPURNA (5/5)! Flag HRD-01: {flag_engine.get_flag('HRD-01')}\n")
                 else:
                     self.send_str(f"\nSkor: {score}/5. Ketik 'audit' lagi untuk mencoba ulang.\n")
             else:

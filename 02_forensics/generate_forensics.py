@@ -2,10 +2,18 @@ import base64
 import io
 import os
 import struct
+import sys
 import zipfile
 import zlib
 
-OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "challenges")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(BASE_DIR)
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+import flag_engine
+
+OUT_DIR = os.path.join(BASE_DIR, "challenges")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
@@ -30,9 +38,16 @@ def create_minimal_png(width=64, height=64, rgb=(30, 144, 255), text_comment=Non
 
 
 def main():
+    f1 = flag_engine.get_flag("FOR-01")
+    f2 = flag_engine.get_flag("FOR-02")
+    f3 = flag_engine.get_flag("FOR-03")
+    f4 = flag_engine.get_flag("FOR-04")
+    f5 = flag_engine.get_flag("FOR-05")
+    f6 = flag_engine.get_flag("FOR-06")
+
     # FOR-01: PNG dengan tEXt metadata chunk
     png1 = create_minimal_png(
-        text_comment=b"Author\x00SCL Arena Lab | Flag: SCL{metadata_png_selalu_cek_strings}"
+        text_comment=f"Author\x00SCL Arena Lab | Flag: {f1}".encode("utf-8")
     )
     with open(os.path.join(OUT_DIR, "banner_scl.png"), "wb") as f:
         f.write(png1)
@@ -41,12 +56,12 @@ def main():
     png2 = create_minimal_png(rgb=(220, 50, 50))
     zip_buf = io.BytesIO()
     with zipfile.ZipFile(zip_buf, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("rahasia.txt", "Kerja bagus! Flag FOR-02: SCL{binwalk_zip_di_dalam_gambar}\n")
+        zf.writestr("rahasia.txt", f"Kerja bagus! Flag FOR-02: {f2}\n")
     with open(os.path.join(OUT_DIR, "bukti_foto.png"), "wb") as f:
         f.write(png2 + zip_buf.getvalue())
 
     # FOR-03: HTTP plaintext traffic log
-    encoded_flag = base64.b64encode(b"user=admin_ops&token=SCL{http_plaintext_log_bocor}").decode()
+    encoded_flag = base64.b64encode(f"user=admin_ops&token={f3}".encode("utf-8")).decode()
     log_lines = [
         '192.168.1.10 - - [20/Dec/2026:09:01:12 +0700] "GET /index.html HTTP/1.1" 200 1024 "-" "Mozilla/5.0"',
         '192.168.1.15 - - [20/Dec/2026:09:01:45 +0700] "GET /assets/logo.png HTTP/1.1" 200 4096 "-" "Mozilla/5.0"',
@@ -60,7 +75,7 @@ def main():
     # FOR-04: Corrupted PNG Magic Bytes (header rusak)
     png4 = create_minimal_png(
         rgb=(46, 204, 113),
-        text_comment=b"Flag\x00SCL{fix_magic_bytes_png}",
+        text_comment=f"Flag\x00{f4}".encode("utf-8"),
     )
     broken_png4 = b"XXXX" + png4[4:]
     with open(os.path.join(OUT_DIR, "broken_logo.png"), "wb") as f:
@@ -68,9 +83,9 @@ def main():
 
     # FOR-05: Valid PCAP file berisi HTTP plaintext packet
     http_payload = (
-        b"GET /secret_panel?flag=SCL{pcap_wireshark_plaintext} HTTP/1.1\r\n"
-        b"Host: portal-scl.local\r\nUser-Agent: curl/8.4.0\r\n\r\n"
-    )
+        f"GET /secret_panel?flag={f5} HTTP/1.1\r\n"
+        "Host: portal-scl.local\r\nUser-Agent: curl/8.4.0\r\n\r\n"
+    ).encode("utf-8")
     tcp_hdr = struct.pack(">HHIIHHHH", 54321, 80, 1, 0, 0x5018, 65535, 0, 0)
     ip_total_len = 20 + len(tcp_hdr) + len(http_payload)
     ip_hdr = struct.pack(
@@ -88,7 +103,7 @@ def main():
     # FOR-06: Raw USB/Disk image dengan PNG tersembunyi di tengah-tengah (carving)
     png6 = create_minimal_png(
         rgb=(241, 196, 15),
-        text_comment=b"Secret\x00SCL{carving_usb_image_sukses}",
+        text_comment=f"Secret\x00{f6}".encode("utf-8"),
     )
     raw_disk = (b"\x00" * 512) + b"SCL_DISK_HEADER_FAT32" + (b"\xff" * 256) + png6 + (b"\x00" * 512)
     with open(os.path.join(OUT_DIR, "usb_image.raw"), "wb") as f:

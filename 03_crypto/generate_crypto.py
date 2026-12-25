@@ -2,8 +2,15 @@ import base64
 import codecs
 import hashlib
 import os
+import random
+import sys
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(BASE_DIR)
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+import flag_engine
 
 
 def is_prime(n: int) -> bool:
@@ -43,16 +50,17 @@ def next_prime(n: int) -> int:
 
 def main():
     # CRY-01: ROT13 -> Base64
-    flag1 = "SCL{rot13_dan_base64_warmup_scl}"
+    flag1 = flag_engine.get_flag("CRY-01")
     rot1 = codecs.encode(flag1, "rot_13")
     b64_1 = base64.b64encode(rot1.encode()).decode()
 
     # CRY-02: Single-byte XOR (key = 0x5A)
-    flag2 = "SCL{xor_satu_byte_bruteforce_ez}"
+    flag2 = flag_engine.get_flag("CRY-02")
     xor_hex = bytes(b ^ 0x5A for b in flag2.encode()).hex()
 
-    # CRY-03: MD5 hash cracking with wordlist
-    pw3 = "cyberarena2026"
+    # CRY-03: MD5 hash cracking with wordlist (dynamic random password)
+    flag3 = flag_engine.get_flag("CRY-03")
+    pw3 = flag3[4:-1]
     md5_3 = hashlib.md5(pw3.encode()).hexdigest()
     wordlist = [
         "123456",
@@ -61,16 +69,17 @@ def main():
         "qwerty",
         "indonesia",
         "sclmaster",
-        "cyberarena2026",
+        pw3,
         "cybersecurity",
         "pentest2026",
         "rootadmin",
     ]
+    random.shuffle(wordlist)
     with open(os.path.join(BASE_DIR, "wordlist.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(wordlist) + "\n")
 
     # CRY-04: Mini RSA per-character
-    flag4 = "SCL{rsa_kecil_ez}"
+    flag4 = flag_engine.get_flag("CRY-04")
     p4, q4, e4 = 61, 53, 17
     n4 = p4 * q4
     cipher4 = [pow(ord(ch), e4, n4) for ch in flag4]
@@ -79,21 +88,21 @@ def main():
     p5 = next_prime(2**255 + 1234567)
     q5 = next_prime(2**255 + 987654321)
     n5, e5 = p5 * q5, 3
-    m5 = int.from_bytes(b"SCL{e3_tanpa_mod}", "big")
+    m5 = int.from_bytes(flag_engine.get_flag("CRY-05").encode(), "big")
     c5 = pow(m5, e5, n5)
 
     # CRY-06: RSA Fermat Factorization (p dan q dekat)
     p6 = next_prime(2**72 + 777)
     q6 = next_prime(p6 + 4000)
     n6, e6 = p6 * q6, 65537
-    m6 = int.from_bytes(b"SCL{fermat_dekat}", "big")
+    m6 = int.from_bytes(flag_engine.get_flag("CRY-06").encode(), "big")
     c6 = pow(m6, e6, n6)
 
     # CRY-07: RSA Unbalanced (Pollard's Rho)
     p7 = next_prime(2**26 + 31337)
     q7 = next_prime(2**100 + 1337)
     n7, e7 = p7 * q7, 65537
-    m7 = int.from_bytes(b"SCL{rho_mantap}", "big")
+    m7 = int.from_bytes(flag_engine.get_flag("CRY-07").encode(), "big")
     c7 = pow(m7, e7, n7)
 
     content = f"""# Modul 3: Cryptography — SCL Arena (Format Flag: SCL{{...}})

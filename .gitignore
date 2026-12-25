@@ -1,5 +1,14 @@
 __pycache__/
 *.pyc
 .lab_progress.json
+.scl_session.dat
+.scl_hashes.json
 tools/
+poc/
 
+# Generated per-instance dynamic challenge artifacts (auto-created by flag_engine.py)
+01_web_exploitation/secret_flag.txt
+02_forensics/challenges/
+03_crypto/challenges.txt
+03_crypto/wordlist.txt
+04_re_misc/challenges/

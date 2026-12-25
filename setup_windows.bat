@@ -23,10 +23,9 @@ if %errorlevel% neq 0 (
 echo  [1/3] Memeriksa Python 3...
 python --version
 
-echo  [2/3] Menyiapkan file challenge Forensics ^& Cryptography...
-python 02_forensics\generate_forensics.py >nul
-python 03_crypto\generate_crypto.py >nul
-echo        [OK] Semua aset challenge siap!
+echo  [2/3] Mengacak 31 flag dinamis ^& menyiapkan aset challenge...
+python flag_engine.py
+echo        [OK] Semua aset ^& flag unik siap!
 
 echo  [3/3] Menjalankan SCL Arena Dashboard (http://127.0.0.1:8000)...
 echo.

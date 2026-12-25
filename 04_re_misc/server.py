@@ -5,6 +5,7 @@ import socketserver
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CHAL_DIR = os.path.join(BASE_DIR, "challenges")
 FILES = ["vault_check.py", "decoder_mystery.py"]
 
 
@@ -29,7 +30,10 @@ class REHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
         elif path in FILES:
-            fpath = os.path.join(BASE_DIR, path)
+            fpath = os.path.join(CHAL_DIR, path)
+            if not os.path.isfile(fpath):
+                self.send_error(404, "File belum dibuat. Jalankan flag_engine.py.")
+                return
             with open(fpath, "rb") as f:
                 data = f.read()
             self.send_response(200)

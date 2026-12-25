@@ -1,11 +1,19 @@
 import argparse
 import ctypes
+import os
 import re
 import socketserver
+import sys
 
-FLAG_PWN01 = "SCL{bof_overwrite_variabel_admin}"
-FLAG_PWN02 = "SCL{integer_overflow_beli_flag}"
-FLAG_PWN03 = "SCL{format_string_bocor_stack}"
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+import flag_engine
+
+FLAG_PWN01 = flag_engine.get_flag("PWN-01")
+FLAG_PWN02 = flag_engine.get_flag("PWN-02")
+FLAG_PWN03 = flag_engine.get_flag("PWN-03")
 
 
 class PwnTCPHandler(socketserver.StreamRequestHandler):

@@ -25,10 +25,9 @@ cd "$SCRIPT_DIR"
 echo -e "${YELLOW}[1/3]${RESET} Memeriksa Python 3: $(python3 --version)"
 chmod +x lab_dashboard.py check_flag.py setup_linux.sh 2>/dev/null || true
 
-echo -e "${YELLOW}[2/3]${RESET} Menyiapkan file challenge Forensics & Cryptography..."
-python3 02_forensics/generate_forensics.py >/dev/null
-python3 03_crypto/generate_crypto.py >/dev/null
-echo -e "${GREEN}[OK]${RESET} Semua aset challenge siap!"
+echo -e "${YELLOW}[2/3]${RESET} Mengacak 31 flag dinamis & menyiapkan aset challenge..."
+python3 flag_engine.py
+echo -e "${GREEN}[OK]${RESET} Semua aset & flag unik siap!"
 
 echo -e "${YELLOW}[3/3]${RESET} Menjalankan SCL Arena Dashboard (http://127.0.0.1:8000)..."
 python3 lab_dashboard.py

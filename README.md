@@ -75,9 +75,9 @@
       Each security domain binds independently (default <code>0.0.0.0</code>) with configurable IP and port settings—ready out of the box for Host-to-Kali VM network labs.
     </td>
     <td width="50%" valign="top">
-      <img src="assets/icons/folder.png" width="20" height="20" align="absmiddle" alt="PoC Notes">&nbsp;
-      <strong>31 Concise Study PoCs &amp; SHA-256 Verifier</strong><br>
-      Flag validation uses hashed SHA-256 digests so answers never leak in plaintext inside the verifier, paired with 31 structured educational writeups in <code>poc/</code>.
+      <img src="assets/icons/key.png" width="20" height="20" align="absmiddle" alt="Dynamic Flags">&nbsp;
+      <strong>Dynamic Per-Instance Random Flags (Anti-Spoil)</strong><br>
+      Zero hardcoded flags exist in this repository. Running setup generates 31 cryptographically random <code>SCL{...}</code> flags unique to your machine and verifies submissions strictly via SHA-256 hashes.
     </td>
   </tr>
 </table>
@@ -206,6 +206,7 @@ python3 check_flag.py                  # Interactive CLI scoreboard & flag verif
 ```text
 simple_ctf_lab/
 ├── lab_dashboard.py        # Neo-Brutalism Command Center, Ice Lock & Engine Manager
+├── flag_engine.py          # Dynamic Per-Instance Random Flag & Artifact Generator
 ├── check_flag.py           # SHA-256 Flag Verifier (Format: SCL{...})
 ├── setup_windows.bat       # 1-Click Setup & Launcher for Windows
 ├── setup_linux.sh          # 1-Click Setup & Launcher for Linux / Kali
@@ -213,10 +214,9 @@ simple_ctf_lab/
 ├── 01_web_exploitation/    # 12 Standalone Realistic Web Targets (OWASP Top 10)
 ├── 02_forensics/           # Artifact Generator & HTTP Download Server
 ├── 03_crypto/              # Crypto Generator, Wordlist & TCP Server
-├── 04_re_misc/             # Reverse Engineering Scripts & Artifact Server
+├── 04_re_misc/             # Reverse Engineering Generator & Artifact Server
 ├── 05_hardening/           # Server Configs, TCP Audit & Optional Docker Lab
-├── 06_pwn/                 # C Source Reference & Interactive PWN TCP Server
-└── poc/                    # 31 Concise Educational PoCs Grouped by Category
+└── 06_pwn/                 # C Source Reference & Interactive PWN TCP Server
 ```
 
 ---

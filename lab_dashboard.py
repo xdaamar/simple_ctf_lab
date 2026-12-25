@@ -19,6 +19,10 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import check_flag
+import flag_engine
+
+flag_engine.ensure_session()
+check_flag.refresh_challenges()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HOST = "0.0.0.0"
@@ -299,12 +303,12 @@ CHALLENGE_META = {
         "story": "Salah satu faktor prima n cukup kecil untuk dipecahkan dengan algoritma faktorisasi modern. Terapkan Pollard's Rho (atau gunakan rsa_auto.py) untuk membuka flag.",
     },
     "REV-01": {
-        "module": "re", "diff": "EASY", "download": "/download?file=04_re_misc/vault_check.py",
+        "module": "re", "diff": "EASY", "download": "/download?file=04_re_misc/challenges/vault_check.py",
         "teaser": "Analisis alur validasi fungsi check_serial_v2() di Python.",
         "story": "Sebuah skrip penjaga brankas digital meminta Serial Key yang valid. Hati-hati terhadap fungsi umpan—baca logika validasi yang sebenarnya di vault_check.py!",
     },
     "REV-02": {
-        "module": "re", "diff": "MEDIUM", "download": "/download?file=04_re_misc/decoder_mystery.py",
+        "module": "re", "diff": "MEDIUM", "download": "/download?file=04_re_misc/challenges/decoder_mystery.py",
         "teaser": "Balikkan operasi XOR + penjumlahan pada decoder_mystery.py.",
         "story": "Flag telah diubah menjadi deretan angka melalui fungsi encode(). Gunakan prinsip LIFO (balikkan urutan & lawan operasinya) untuk memulihkan teks aslinya.",
     },
@@ -1203,11 +1207,11 @@ def render_category(mod_key: str, flash_msg: str = "", flash_ok: bool = True, hr
           <pre>{crypto_txt}</pre>
         </details>"""
     elif mod_key == "re":
-        vault_py = html.escape(read_text("04_re_misc/vault_check.py"))
-        decoder_py = html.escape(read_text("04_re_misc/decoder_mystery.py"))
+        vault_py = html.escape(read_text("04_re_misc/challenges/vault_check.py"))
+        decoder_py = html.escape(read_text("04_re_misc/challenges/decoder_mystery.py"))
         extra_panel = f"""
-        <details><summary><i class="fi fi-br-document"></i> Source Code: 04_re_misc/vault_check.py</summary><pre>{vault_py}</pre></details>
-        <details><summary><i class="fi fi-br-document"></i> Source Code: 04_re_misc/decoder_mystery.py</summary><pre>{decoder_py}</pre></details>"""
+        <details><summary><i class="fi fi-br-document"></i> Source Code: 04_re_misc/challenges/vault_check.py</summary><pre>{vault_py}</pre></details>
+        <details><summary><i class="fi fi-br-document"></i> Source Code: 04_re_misc/challenges/decoder_mystery.py</summary><pre>{decoder_py}</pre></details>"""
     elif mod_key == "pwn":
         pwn_c = html.escape(read_text("06_pwn/vuln_source.c"))
         extra_panel = f"""
@@ -1221,7 +1225,7 @@ def render_category(mod_key: str, flash_msg: str = "", flash_ok: bool = True, hr
         )
         audit_score = sum(1 for v in AUDIT_STATE.values() if v["ok"] is True)
         if audit_score == len(AUDIT_QUESTIONS) and not hrd_result:
-            hrd_result = "SEMPURNA (5/5)! Flag HRD-01: SCL{hardening_linux_amankan_server}"
+            hrd_result = f"SEMPURNA (5/5)! Flag HRD-01: {flag_engine.get_flag('HRD-01')}"
 
         q_rows = []
         for qkey, _, qlabel in AUDIT_QUESTIONS:
@@ -1498,9 +1502,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
             target_cid = data.get("cid", "").strip()
             h = check_flag.sha256(flag)
             solved = check_flag.load_progress()
+            chals = check_flag.refresh_challenges()
 
             matched = None
-            for cid, (title, pts, expected) in check_flag.CHALLENGES.items():
+            for cid, (title, pts, expected) in chals.items():
                 if target_cid and cid != target_cid:
                     continue
                 if h == expected:
@@ -1555,7 +1560,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 score = sum(1 for v in AUDIT_STATE.values() if v["ok"] is True)
                 qnum = qkey.replace("q", "")
                 if score == len(AUDIT_QUESTIONS):
-                    hrd = "SEMPURNA (5/5)! Flag HRD-01: SCL{hardening_linux_amankan_server}"
+                    hrd = f"SEMPURNA (5/5)! Flag HRD-01: {flag_engine.get_flag('HRD-01')}"
                     self.render_route(redirect, flash_msg="Audit Hardening 5/5 benar! Flag HRD-01 terbuka.", flash_ok=True, hrd_result=hrd)
                 elif is_ok:
                     self.render_route(redirect, flash_msg=f"Pertanyaan {qnum} BENAR! (Progres: {score}/{len(AUDIT_QUESTIONS)})", flash_ok=True)
@@ -1567,7 +1572,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
         elif self.path == "/reset":
             check_flag.save_progress(set())
             reset_audit_state()
-            self.render_route(redirect, flash_msg="Progres skor & audit berhasil di-reset.", flash_ok=True)
+            cleanup_engines()
+            flag_engine.ensure_session(force_regen=True)
+            check_flag.refresh_challenges()
+            self.render_route(redirect, flash_msg="Progres di-reset & 31 flag dinamis baru berhasil diacak ulang!", flash_ok=True)
 
         else:
             self.send_html(b"404 Not Found", 404)
