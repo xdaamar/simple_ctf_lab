@@ -480,225 +480,566 @@ def read_text(rel_path: str) -> str:
         return f.read()
 
 
-# ========================== NEO-BRUTALISM UI CSS ==========================
+# ========================== FIERCE DARK NEO-BRUTALISM UI ==========================
+
+CARD_FX_HTML = {
+    "web": """
+      <div class="fx-layer fx-fire" aria-hidden="true">
+        <span class="flame f1"></span><span class="flame f2"></span><span class="flame f3"></span><span class="flame f4"></span>
+        <span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span><span class="ember e4"></span>
+      </div>""",
+    "forensics": """
+      <div class="fx-layer fx-ice" aria-hidden="true">
+        <svg class="crystal-svg" viewBox="0 0 320 90" preserveAspectRatio="none">
+          <polyline class="frost-branch b1" points="0,10 55,32 95,18 145,45 190,22"/>
+          <polyline class="frost-branch b2" points="320,82 260,55 215,72 165,38 110,68"/>
+          <polygon class="ice-shard s1" points="72,18 84,8 92,24 80,32"/>
+          <polygon class="ice-shard s2" points="232,20 248,12 252,32 236,36"/>
+          <polygon class="ice-shard s3" points="154,54 168,46 174,64 158,70"/>
+        </svg>
+        <span class="melt-sweep"></span>
+      </div>""",
+    "crypto": """
+      <div class="fx-layer fx-desert" aria-hidden="true">
+        <span class="wind-streak w1"></span><span class="wind-streak w2"></span><span class="wind-streak w3"></span>
+        <svg class="cactus-svg" viewBox="0 0 64 72">
+          <g class="cactus-body">
+            <rect x="27" y="12" width="10" height="58" rx="5"/>
+            <path d="M27 36 H16 Q11 36 11 30 V20 Q11 16 15 16 Q19 16 19 20 V29 H27 Z"/>
+            <path d="M37 44 H48 Q53 44 53 38 V26 Q53 22 49 22 Q45 22 45 26 V36 H37 Z"/>
+          </g>
+        </svg>
+        <svg class="cactus-svg cactus-sm" viewBox="0 0 64 72">
+          <g class="cactus-body">
+            <rect x="27" y="18" width="10" height="52" rx="5"/>
+            <path d="M27 40 H17 Q13 40 13 35 V26 Q13 22 17 22 Q20 22 20 26 V33 H27 Z"/>
+          </g>
+        </svg>
+      </div>""",
+    "re": """
+      <div class="fx-layer fx-glitch" aria-hidden="true">
+        <span class="glitch-bar g1"></span>
+        <span class="glitch-bar g2"></span>
+        <span class="glitch-bar g3"></span>
+        <span class="hex-stream">0xDEADBEEF // XOR 0x05 // JMP 0x4012A0</span>
+      </div>""",
+    "hardening": """
+      <div class="fx-layer fx-radar" aria-hidden="true">
+        <span class="radar-beam"></span>
+        <span class="radar-ring r1"></span>
+        <span class="radar-ring r2"></span>
+      </div>""",
+    "pwn": """
+      <div class="fx-layer fx-blast" aria-hidden="true">
+        <span class="shockwave sw1"></span>
+        <span class="shockwave sw2"></span>
+        <span class="spark sp1"></span><span class="spark sp2"></span><span class="spark sp3"></span><span class="spark sp4"></span>
+      </div>""",
+}
+
+ICE_CRACKS_SVG = """
+<svg class="ice-cracks-svg" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+  <g class="crack-group">
+    <polyline class="crack-line c1" points="0,0 110,68 185,54 275,132 340,118 445,215 510,198"/>
+    <polyline class="crack-line c2" points="185,54 220,165 168,245 255,320"/>
+    <polyline class="crack-line c3" points="1000,0 875,85 810,72 715,158 640,145 555,235"/>
+    <polyline class="crack-line c4" points="810,72 770,195 845,285 740,365"/>
+    <polyline class="crack-line c5" points="0,500 135,415 215,432 315,345 410,365 495,275"/>
+    <polyline class="crack-line c6" points="1000,500 860,410 775,428 670,330 580,350 510,270"/>
+    <polyline class="crack-line c7" points="480,0 505,95 470,165 515,240"/>
+  </g>
+</svg>
+<div class="ice-shards-float" aria-hidden="true">
+  <span class="fshard fs1"></span><span class="fshard fs2"></span>
+  <span class="fshard fs3"></span><span class="fshard fs4"></span>
+</div>"""
 
 DASHBOARD_CSS = """
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-    background-color: #F6F3EB;
-    background-image: radial-gradient(#d4cfc3 1.2px, transparent 1.2px);
-    background-size: 22px 22px;
-    color: #111111;
+    background-color: #08090F;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(255, 59, 59, 0.14), transparent 34%),
+      radial-gradient(circle at 88% 15%, rgba(0, 229, 255, 0.14), transparent 36%),
+      radial-gradient(circle at 50% 92%, rgba(192, 132, 252, 0.12), transparent 40%),
+      linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+    color: #F8FAFC;
     min-height: 100vh;
+    position: relative;
+  }
+  body::after {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px);
   }
   code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  code { background: #1E2433; color: #38BDF8; padding: 2px 6px; border-radius: 5px; border: 1px solid #334155; font-size: 0.85em; }
   a { color: inherit; }
   i.fi { display: inline-flex; align-items: center; justify-content: center; line-height: 1; vertical-align: middle; }
 
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 24px 20px 68px; position: relative; z-index: 2; }
 
-  /* Neo-Brutalist Surfaces */
+  /* Dark Cyber Neo-Brutalist Surfaces */
   .nb-card {
-    background: #FFFFFF;
-    border: 3px solid #111111;
-    box-shadow: 5px 5px 0 #111111;
+    background: #121520;
+    border: 3px solid #000000;
+    outline: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 6px 6px 0 #000000;
     border-radius: 12px;
   }
   .nb-btn {
-    display: inline-flex; align-items: center; gap: 6px;
+    display: inline-flex; align-items: center; gap: 7px;
     padding: 9px 16px;
-    border: 2.5px solid #111111;
-    box-shadow: 3px 3px 0 #111111;
+    border: 2.5px solid #000000;
+    box-shadow: 3px 3px 0 #000000;
     border-radius: 8px;
-    background: #FFFFFF;
-    color: #111111;
-    font-weight: 700;
-    font-size: 0.88rem;
+    background: #1E2233;
+    color: #F8FAFC;
+    font-weight: 800;
+    font-size: 0.86rem;
     text-decoration: none;
     cursor: pointer;
-    transition: transform .1s, box-shadow .1s;
+    transition: transform .12s, box-shadow .12s, filter .12s;
     font-family: inherit;
   }
-  .nb-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #111111; }
-  .nb-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111111; }
-  .nb-btn-yellow { background: #FFE600; }
-  .nb-btn-green { background: #34D399; }
-  .nb-btn-red { background: #FF6B6B; color: #111; }
-  .nb-btn-blue { background: #38BDF8; }
-  .nb-btn-dark { background: #111111; color: #FFFFFF; }
+  .nb-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #000000; filter: brightness(1.08); }
+  .nb-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000000; }
+  .nb-btn-yellow { background: #FFE600; color: #0B0D14; }
+  .nb-btn-green { background: #00FF87; color: #052E16; }
+  .nb-btn-red { background: #FF3B3B; color: #FFFFFF; }
+  .nb-btn-blue { background: #00E5FF; color: #082F49; }
+  .nb-btn-dark { background: #090B11; color: #FFFFFF; border-color: #334155; }
   .nb-btn-sm { padding: 6px 12px; font-size: 0.8rem; }
 
   .nb-input {
     padding: 9px 12px;
-    border: 2.5px solid #111111;
+    border: 2.5px solid #000000;
     border-radius: 8px;
-    background: #FFFDF7;
-    color: #111111;
+    background: #090B12;
+    color: #F8FAFC;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.88rem;
     outline: none;
   }
-  .nb-input:focus { background: #FFFFFF; box-shadow: 3px 3px 0 #111111; }
+  .nb-input:focus { border-color: #00E5FF; box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.22); }
 
   .pill {
     display: inline-flex; align-items: center; gap: 5px;
-    padding: 3px 10px;
-    border: 2px solid #111111;
+    padding: 4px 11px;
+    border: 2px solid #000000;
     border-radius: 99px;
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     font-weight: 800;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
+    color: #0B0D14;
   }
   .pill-flag { background: #FFE600; }
-  .pill-run { background: #34D399; }
-  .pill-ice { background: #BAE6FD; color: #0369A1; border-color: #0284C7; }
-  .pill-easy { background: #BBF7D0; }
-  .pill-med { background: #FEF08A; }
-  .pill-hard { background: #FECACA; }
-  .pill-solved { background: #111111; color: #34D399; }
+  .pill-run { background: #00FF87; color: #052E16; box-shadow: 0 0 12px rgba(0,255,135,0.4); }
+  .pill-ice { background: #082F49; color: #7DD3FC; border-color: #38BDF8; box-shadow: 0 0 10px rgba(56,189,248,0.35); }
+  .pill-easy { background: #34D399; }
+  .pill-med { background: #FFE600; }
+  .pill-hard { background: #FF5252; color: #FFFFFF; }
+  .pill-solved { background: #00FF87; color: #052E16; }
 
   /* Topbar */
   .topbar {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
-    background: #FFFFFF;
-    border: 3px solid #111111;
-    box-shadow: 6px 6px 0 #111111;
+    background: #121520;
+    border: 3px solid #000000;
+    outline: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 6px 6px 0 #000000, 0 0 28px rgba(0, 229, 255, 0.08);
     border-radius: 14px;
-    padding: 18px 22px;
+    padding: 16px 22px;
     margin-bottom: 22px;
   }
   .brand-row { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .brand-mark {
-    width: 44px; height: 44px; border-radius: 10px;
-    background: #FFE600; border: 3px solid #111111; box-shadow: 3px 3px 0 #111;
+    width: 46px; height: 46px; border-radius: 10px;
+    background: #FFE600; color: #090B11; border: 3px solid #000000; box-shadow: 3px 3px 0 #000;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 1.1rem;
+    font-weight: 900; font-size: 1.12rem;
   }
-  .brand-title { font-size: 1.35rem; font-weight: 900; margin: 0; line-height: 1.1; }
-  .brand-sub { font-size: 0.8rem; color: #475569; font-weight: 600; }
+  .brand-title { font-size: 1.4rem; font-weight: 900; margin: 0; line-height: 1.1; letter-spacing: 0.8px; color: #FFFFFF; }
+  .brand-sub { font-size: 0.78rem; color: #94A3B8; font-weight: 600; }
   .top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
   /* Alerts */
   .alert {
     padding: 13px 18px;
-    border: 3px solid #111111;
-    box-shadow: 4px 4px 0 #111111;
+    border: 3px solid #000000;
+    box-shadow: 4px 4px 0 #000000;
     border-radius: 10px;
     font-weight: 700;
     margin-bottom: 20px;
   }
-  .alert-ok { background: #BBF7D0; }
-  .alert-err { background: #FECACA; }
+  .alert-ok { background: #052E16; color: #6EE7B7; border-color: #00FF87; }
+  .alert-err { background: #450A0A; color: #FCA5A5; border-color: #FF3B3B; }
 
   /* Score Bar */
   .stats-box { padding: 18px 22px; margin-bottom: 24px; }
   .pbar-wrap {
-    height: 18px; background: #E2E8F0; border: 2.5px solid #111111;
-    border-radius: 99px; overflow: hidden; margin: 10px 0 8px;
+    height: 18px; background: #090B12; border: 2.5px solid #000000;
+    border-radius: 99px; overflow: hidden; margin: 10px 0 10px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.7);
   }
-  .pbar-fill { height: 100%; background: #34D399; border-right: 2px solid #111111; transition: width .3s; }
+  .pbar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00FF87, #00E5FF);
+    box-shadow: 0 0 14px rgba(0, 255, 135, 0.6);
+    transition: width .3s;
+  }
 
-  /* Category Grid (Home) */
-  .cat-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-  }
+  /* ======================== CATEGORY CARDS + ELEMENTAL FX ======================== */
+  .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   @media (max-width: 920px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 600px) { .cat-grid { grid-template-columns: 1fr; } }
+
   .cat-card {
     display: flex; flex-direction: column; justify-content: space-between;
     overflow: hidden;
-    transition: transform .12s, box-shadow .12s;
+    position: relative;
+    transition: transform .15s, box-shadow .15s;
   }
-  .cat-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #111111; }
+  .cat-card:hover { transform: translate(-3px, -3px); }
+  .cat-card.mod-web:hover { box-shadow: 7px 7px 0 #FF3B3B, 0 0 28px rgba(255,59,59,0.35); }
+  .cat-card.mod-forensics:hover { box-shadow: 7px 7px 0 #00E5FF, 0 0 28px rgba(0,229,255,0.35); }
+  .cat-card.mod-crypto:hover { box-shadow: 7px 7px 0 #FFE600, 0 0 28px rgba(255,230,0,0.3); }
+  .cat-card.mod-re:hover { box-shadow: 7px 7px 0 #C084FC, 0 0 28px rgba(192,132,252,0.35); }
+  .cat-card.mod-hardening:hover { box-shadow: 7px 7px 0 #00FF87, 0 0 28px rgba(0,255,135,0.3); }
+  .cat-card.mod-pwn:hover { box-shadow: 7px 7px 0 #FF6B00, 0 0 28px rgba(255,107,0,0.35); }
+
   .cat-strip {
-    padding: 14px 18px; border-bottom: 3px solid #111111;
+    position: relative;
+    min-height: 82px;
+    padding: 16px 18px;
+    border-bottom: 3px solid #000000;
     display: flex; justify-content: space-between; align-items: center;
+    overflow: hidden;
+    isolation: isolate;
   }
-  .cat-icon { font-size: 1.55rem; }
+  .cat-strip > *:not(.fx-layer) { position: relative; z-index: 3; }
+  .cat-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(9, 11, 18, 0.88);
+    border: 2.5px solid #000000;
+    box-shadow: 3px 3px 0 #000000;
+    color: #FFFFFF;
+    font-size: 1.35rem;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
   .cat-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .cat-body h3 { margin: 0 0 6px; font-size: 1.2rem; font-weight: 800; }
-  .cat-desc { margin: 0 0 14px; font-size: 0.88rem; color: #475569; line-height: 1.5; }
-  .cat-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 12px; border-top: 2px dashed #CBD5E1; }
+  .cat-body h3 { margin: 0 0 6px; font-size: 1.22rem; font-weight: 900; color: #FFFFFF; }
+  .cat-desc { margin: 0 0 16px; font-size: 0.87rem; color: #94A3B8; line-height: 1.5; }
+  .cat-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 12px; border-top: 2px dashed #262C3F; }
+
+  .fx-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+
+  /* 1. WEB: Blazing Fire Flames & Rising Embers */
+  .mod-web .cat-strip { background: linear-gradient(180deg, #450A0A 0%, #991B1B 55%, #EA580C 100%) !important; }
+  .fx-fire .flame {
+    position: absolute; bottom: -18px; border-radius: 50% 50% 20% 20%;
+    filter: blur(2px); mix-blend-mode: screen; opacity: 0.85;
+    animation: flameFlicker 1.2s ease-in-out infinite alternate;
+  }
+  .fx-fire .f1 { left: 8%; width: 70px; height: 54px; background: radial-gradient(circle, #FEF08A, #F97316, transparent 70%); animation-duration: 0.9s; }
+  .fx-fire .f2 { left: 32%; width: 95px; height: 68px; background: radial-gradient(circle, #FDE047, #EF4444, transparent 70%); animation-duration: 1.3s; animation-delay: .2s; }
+  .fx-fire .f3 { left: 58%; width: 85px; height: 60px; background: radial-gradient(circle, #FEF08A, #DC2626, transparent 70%); animation-duration: 1.05s; animation-delay: .4s; }
+  .fx-fire .f4 { left: 78%; width: 65px; height: 50px; background: radial-gradient(circle, #FDBA74, #EA580C, transparent 70%); animation-duration: 0.85s; }
+  .fx-fire .ember {
+    position: absolute; bottom: 0; width: 4px; height: 4px; border-radius: 50%;
+    background: #FEF08A; box-shadow: 0 0 8px #F97316;
+    animation: emberRise 2s linear infinite;
+  }
+  .fx-fire .e1 { left: 18%; animation-delay: 0s; }
+  .fx-fire .e2 { left: 46%; animation-delay: 0.6s; animation-duration: 1.6s; }
+  .fx-fire .e3 { left: 68%; animation-delay: 1.1s; animation-duration: 1.9s; }
+  .fx-fire .e4 { left: 84%; animation-delay: 0.3s; animation-duration: 1.5s; }
+  @keyframes flameFlicker {
+    0% { transform: scaleY(0.88) scaleX(1.04) translateY(4px); opacity: 0.72; }
+    100% { transform: scaleY(1.22) scaleX(0.92) translateY(-6px); opacity: 1; }
+  }
+  @keyframes emberRise {
+    0% { transform: translateY(0) translateX(0); opacity: 1; }
+    100% { transform: translateY(-82px) translateX(14px); opacity: 0; }
+  }
+
+  /* 2. FORENSICS: Spreading & Rapidly Melting Ice Crystals */
+  .mod-forensics .cat-strip { background: linear-gradient(135deg, #082F49 0%, #0369A1 55%, #06B6D4 100%) !important; }
+  .fx-ice .crystal-svg { width: 100%; height: 100%; opacity: 0.85; }
+  .fx-ice .frost-branch {
+    fill: none; stroke: #E0F2FE; stroke-width: 2; stroke-dasharray: 240;
+    filter: drop-shadow(0 0 4px #38BDF8);
+    animation: frostSpread 2.4s ease-in-out infinite;
+  }
+  .fx-ice .b2 { animation-delay: 0.8s; }
+  .fx-ice .ice-shard {
+    fill: rgba(224, 242, 254, 0.45); stroke: #BAE6FD; stroke-width: 1.5;
+    animation: shardPulse 1.8s ease-in-out infinite alternate;
+  }
+  .fx-ice .s2 { animation-delay: .5s; }
+  .fx-ice .s3 { animation-delay: 1s; }
+  .fx-ice .melt-sweep {
+    position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 20%, rgba(224,242,254,0.55) 48%, rgba(56,189,248,0.2) 55%, transparent 75%);
+    animation: meltWave 2.1s linear infinite;
+  }
+  @keyframes frostSpread {
+    0% { stroke-dashoffset: 240; opacity: 0.2; }
+    45% { stroke-dashoffset: 0; opacity: 1; }
+    80% { stroke-dashoffset: 0; opacity: 0.85; }
+    100% { stroke-dashoffset: -240; opacity: 0.1; }
+  }
+  @keyframes shardPulse { 0% { opacity: 0.25; transform: scale(0.95); } 100% { opacity: 0.9; transform: scale(1.06); } }
+  @keyframes meltWave { 0% { transform: translateX(-110%); } 100% { transform: translateX(120%); } }
+
+  /* 3. CRYPTO: Desert Cactus Swaying in Howling Sandstorm */
+  .mod-crypto .cat-strip { background: linear-gradient(180deg, #422006 0%, #A16207 52%, #EAB308 100%) !important; }
+  .fx-desert .cactus-svg {
+    position: absolute; bottom: -4px; left: 36%; width: 56px; height: 64px;
+    fill: #14532D; stroke: #052E16; stroke-width: 2;
+    transform-origin: bottom center;
+    animation: cactusSway 2.1s ease-in-out infinite;
+  }
+  .fx-desert .cactus-sm { left: 53%; width: 38px; height: 44px; opacity: 0.85; animation-duration: 1.75s; animation-delay: .3s; }
+  .fx-desert .wind-streak {
+    position: absolute; height: 2px; border-radius: 99px;
+    background: linear-gradient(90deg, transparent, rgba(254,249,195,0.85), transparent);
+    animation: windRush 1.4s linear infinite;
+  }
+  .fx-desert .w1 { top: 22%; width: 110px; animation-delay: 0s; }
+  .fx-desert .w2 { top: 48%; width: 140px; animation-delay: 0.45s; animation-duration: 1.15s; }
+  .fx-desert .w3 { top: 72%; width: 95px; animation-delay: 0.85s; }
+  @keyframes cactusSway {
+    0%, 100% { transform: skewX(0deg) rotate(-2deg); }
+    50% { transform: skewX(11deg) rotate(7deg); }
+  }
+  @keyframes windRush {
+    0% { left: -45%; opacity: 0; }
+    30% { opacity: 0.95; }
+    100% { left: 115%; opacity: 0; }
+  }
+
+  /* 4. RE: Cyber Glitch & Corrupt Binary Matrix */
+  .mod-re .cat-strip { background: linear-gradient(135deg, #2E1065 0%, #6B21A8 58%, #9333EA 100%) !important; }
+  .fx-glitch .glitch-bar {
+    position: absolute; left: 0; right: 0; height: 6px;
+    background: rgba(233, 213, 255, 0.32);
+    animation: glitchBar 2.2s steps(2, end) infinite;
+  }
+  .fx-glitch .g1 { top: 18%; animation-delay: 0s; }
+  .fx-glitch .g2 { top: 52%; height: 9px; background: rgba(0, 229, 255, 0.25); animation-delay: 0.7s; }
+  .fx-glitch .g3 { top: 78%; height: 4px; background: rgba(255, 59, 59, 0.35); animation-delay: 1.3s; }
+  .fx-glitch .hex-stream {
+    position: absolute; bottom: 6px; left: 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700;
+    color: rgba(233, 213, 255, 0.48); letter-spacing: 1px;
+    animation: hexJitter 1.6s steps(3, end) infinite;
+  }
+  @keyframes glitchBar {
+    0%, 82%, 100% { transform: translateX(0); opacity: 0; }
+    85% { transform: translateX(12px); opacity: 0.9; }
+    92% { transform: translateX(-14px); opacity: 0.7; }
+  }
+  @keyframes hexJitter {
+    0%, 100% { transform: translate(0, 0); opacity: 0.45; }
+    50% { transform: translate(3px, -1px); opacity: 0.85; }
+  }
+
+  /* 5. HARDENING: Radioactive Laser Radar Sweep */
+  .mod-hardening .cat-strip { background: linear-gradient(135deg, #022C22 0%, #065F46 58%, #10B981 100%) !important; }
+  .fx-radar .radar-beam {
+    position: absolute; top: 0; bottom: 0; width: 48px;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 135, 0.55), transparent);
+    border-right: 2px solid #6EE7B7;
+    animation: radarSweep 2.4s linear infinite;
+  }
+  .fx-radar .radar-ring {
+    position: absolute; left: 50%; top: 50%; border-radius: 50%;
+    border: 2px solid rgba(110, 231, 183, 0.45);
+    transform: translate(-50%, -50%);
+    animation: pulseRing 2.4s ease-out infinite;
+  }
+  .fx-radar .r2 { animation-delay: 1.2s; }
+  @keyframes radarSweep { 0% { left: -20%; } 100% { left: 115%; } }
+  @keyframes pulseRing {
+    0% { width: 12px; height: 12px; opacity: 0.9; }
+    100% { width: 170px; height: 170px; opacity: 0; }
+  }
+
+  /* 6. PWN: Explosive Shockwave Blast & Molten Sparks */
+  .mod-pwn .cat-strip { background: linear-gradient(135deg, #431407 0%, #9A3412 52%, #F97316 100%) !important; }
+  .fx-blast .shockwave {
+    position: absolute; left: 48%; top: 52%; border-radius: 50%;
+    border: 3px solid #FEF08A;
+    box-shadow: 0 0 14px #F97316, inset 0 0 12px #EF4444;
+    transform: translate(-50%, -50%);
+    animation: blastRing 1.7s cubic-bezier(0.1, 0.8, 0.2, 1) infinite;
+  }
+  .fx-blast .sw2 { animation-delay: 0.85s; border-color: #FDBA74; }
+  .fx-blast .spark {
+    position: absolute; left: 48%; top: 52%; width: 5px; height: 5px; border-radius: 50%;
+    background: #FEF08A; box-shadow: 0 0 8px #FDE047;
+    animation: sparkFly 1.3s ease-out infinite;
+  }
+  .fx-blast .sp1 { --dx: -68px; --dy: -28px; }
+  .fx-blast .sp2 { --dx: 74px; --dy: -24px; animation-delay: .25s; }
+  .fx-blast .sp3 { --dx: -54px; --dy: 26px; animation-delay: .5s; }
+  .fx-blast .sp4 { --dx: 62px; --dy: 28px; animation-delay: .75s; }
+  @keyframes blastRing {
+    0% { width: 8px; height: 8px; opacity: 1; }
+    100% { width: 210px; height: 210px; opacity: 0; }
+  }
+  @keyframes sparkFly {
+    0% { transform: translate(0, 0) scale(1.2); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+  }
 
   /* Engine Control Bar */
   .engine-panel {
     padding: 18px 20px; margin-bottom: 22px;
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
-    background: #FFFDF5;
+    background: #141826;
   }
   .inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-  /* ======================== ICE / FROZEN LOCK OVERLAY ======================== */
-  .freeze-stage { position: relative; border-radius: 14px; }
+  /* ======================== ANIMATED CRACKING ICE LOCK ======================== */
+  .freeze-stage { position: relative; border-radius: 14px; min-height: 360px; }
   .frozen-blur {
-    filter: blur(5px) saturate(0.55) brightness(0.96);
+    filter: blur(6px) saturate(0.35) brightness(0.65);
     pointer-events: none;
     user-select: none;
   }
   .ice-overlay {
     position: absolute; inset: 0; z-index: 20;
     border-radius: 14px;
-    border: 3px solid #0284C7;
-    box-shadow: inset 0 0 48px rgba(56, 189, 248, 0.45), 6px 6px 0 #0369A1;
+    overflow: hidden;
+    border: 3px solid #38BDF8;
+    box-shadow: inset 0 0 70px rgba(0, 229, 255, 0.42), 0 0 28px rgba(56, 189, 248, 0.25), 6px 6px 0 #000000;
     background:
-      repeating-linear-gradient(135deg, rgba(255,255,255,0.28) 0px, rgba(255,255,255,0.28) 12px, rgba(186,230,253,0.18) 12px, rgba(186,230,253,0.18) 28px),
-      linear-gradient(160deg, rgba(224,242,254,0.72), rgba(186,230,253,0.68), rgba(125,211,252,0.58));
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+      radial-gradient(circle at 20% 20%, rgba(186, 230, 253, 0.22), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.25), transparent 45%),
+      linear-gradient(145deg, rgba(6, 26, 46, 0.78), rgba(8, 47, 73, 0.72), rgba(12, 74, 110, 0.76));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     display: flex; align-items: center; justify-content: center;
     padding: 28px;
+    animation: frostAura 3.5s ease-in-out infinite alternate;
   }
+  .ice-overlay.shattering { animation: shatterShake 0.24s linear infinite; filter: brightness(1.4); }
+  .ice-cracks-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;
+  }
+  .crack-line {
+    fill: none;
+    stroke: rgba(224, 242, 254, 0.88);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 650;
+    filter: drop-shadow(0 0 6px #38BDF8);
+    animation: crackSpread 3.2s ease-out infinite alternate;
+  }
+  .crack-line.c2 { stroke-width: 1.6; animation-delay: 0.4s; }
+  .crack-line.c3 { animation-delay: 0.2s; }
+  .crack-line.c4 { stroke-width: 1.5; animation-delay: 0.7s; }
+  .crack-line.c5 { animation-delay: 0.5s; }
+  .crack-line.c6 { animation-delay: 0.9s; }
+  .crack-line.c7 { stroke-width: 1.8; animation-delay: 1.1s; }
+
+  .ice-shards-float { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .fshard {
+    position: absolute; width: 18px; height: 18px;
+    background: linear-gradient(135deg, rgba(224,242,254,0.65), rgba(56,189,248,0.15));
+    border: 1.5px solid rgba(186,230,253,0.8);
+    clip-path: polygon(50% 0%, 100% 45%, 65% 100%, 10% 70%);
+    animation: shardDrift 4.5s ease-in-out infinite;
+  }
+  .fs1 { top: 14%; left: 12%; animation-delay: 0s; }
+  .fs2 { top: 22%; right: 14%; width: 24px; height: 24px; animation-delay: 1.2s; }
+  .fs3 { bottom: 18%; left: 18%; width: 14px; height: 14px; animation-delay: 2.1s; }
+  .fs4 { bottom: 16%; right: 18%; animation-delay: 0.8s; }
+
   .ice-box {
-    max-width: 470px; text-align: center;
-    background: rgba(255, 255, 255, 0.92);
-    border: 3px solid #0369A1;
-    box-shadow: 6px 6px 0 #0369A1;
+    position: relative; z-index: 5;
+    max-width: 480px; text-align: center;
+    background: rgba(9, 15, 28, 0.92);
+    border: 3px solid #38BDF8;
+    box-shadow: 0 0 32px rgba(0, 229, 255, 0.35), 6px 6px 0 #000000;
     border-radius: 14px;
-    padding: 26px 28px;
+    padding: 28px 30px;
   }
   .ice-icon {
-    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-    font-size: 2rem; color: #0284C7; margin-bottom: 10px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+    font-size: 2.2rem; color: #38BDF8; margin-bottom: 10px;
+    text-shadow: 0 0 16px rgba(56, 189, 248, 0.8);
+    animation: shiver 2.8s ease-in-out infinite;
   }
-  .ice-box h3 { margin: 0 0 8px; color: #0C4A6E; font-size: 1.25rem; font-weight: 900; }
-  .ice-box p { margin: 0 0 18px; color: #334155; font-size: 0.92rem; line-height: 1.55; }
+  .ice-box h3 { margin: 0 0 8px; color: #E0F2FE; font-size: 1.28rem; font-weight: 900; letter-spacing: 0.8px; }
+  .ice-box p { margin: 0 0 20px; color: #94A3B8; font-size: 0.92rem; line-height: 1.55; }
+
+  @keyframes frostAura {
+    0% { box-shadow: inset 0 0 55px rgba(0,229,255,0.3), 0 0 22px rgba(56,189,248,0.2), 6px 6px 0 #000; }
+    100% { box-shadow: inset 0 0 90px rgba(0,229,255,0.55), 0 0 38px rgba(56,189,248,0.45), 6px 6px 0 #000; }
+  }
+  @keyframes crackSpread {
+    0% { stroke-dashoffset: 520; opacity: 0.35; }
+    65% { stroke-dashoffset: 0; opacity: 0.95; }
+    100% { stroke-dashoffset: 0; opacity: 0.7; }
+  }
+  @keyframes shardDrift {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.55; }
+    50% { transform: translateY(-16px) rotate(18deg); opacity: 1; }
+  }
+  @keyframes shiver {
+    0%, 86%, 100% { transform: translateX(0); }
+    89% { transform: translateX(-3px) rotate(-3deg); }
+    92% { transform: translateX(3px) rotate(3deg); }
+    95% { transform: translateX(-2px); }
+  }
+  @keyframes shatterShake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-5px, 3px); }
+    50% { transform: translate(5px, -4px); }
+    75% { transform: translate(-4px, -2px); }
+    100% { transform: translate(4px, 3px); }
+  }
 
   /* Challenge Compact Card Grid */
-  .chal-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-  }
+  .chal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   @media (max-width: 900px) { .chal-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 580px) { .chal-grid { grid-template-columns: 1fr; } }
   .chal-tile {
     padding: 16px;
     display: flex; flex-direction: column; justify-content: space-between;
     text-decoration: none;
-    transition: transform .12s, box-shadow .12s;
+    transition: transform .12s, box-shadow .12s, border-color .12s;
   }
-  .chal-tile:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #111111; }
-  .chal-tile.is-done { background: #ECFDF5; }
-  .chal-tile h4 { margin: 10px 0 6px; font-size: 1.02rem; font-weight: 800; line-height: 1.3; }
-  .chal-tile p { margin: 0 0 14px; font-size: 0.84rem; color: #475569; line-height: 1.45; }
+  .chal-tile:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #00E5FF; }
+  .chal-tile.is-done { background: #072619; border-color: #00FF87; }
+  .chal-tile h4 { margin: 10px 0 6px; font-size: 1.02rem; font-weight: 800; line-height: 1.3; color: #FFFFFF; }
+  .chal-tile p { margin: 0 0 14px; font-size: 0.84rem; color: #94A3B8; line-height: 1.45; }
 
   /* Detail Page & Code Blocks */
   .story-card { padding: 24px 26px; margin-bottom: 20px; }
-  .story-text { font-size: 1rem; line-height: 1.7; color: #1E293B; margin: 12px 0 20px; }
+  .story-text { font-size: 1rem; line-height: 1.7; color: #E2E8F0; margin: 12px 0 20px; }
   pre {
-    background: #111827; color: #6EE7B7;
-    border: 2.5px solid #111111; border-radius: 10px;
+    background: #07090F; color: #6EE7B7;
+    border: 2.5px solid #000000; border-radius: 10px;
     padding: 16px; overflow-x: auto; font-size: 0.84rem; line-height: 1.55;
   }
   details { margin-top: 14px; }
   summary {
     cursor: pointer; font-weight: 800; padding: 10px 14px;
-    background: #FFFFFF; border: 2.5px solid #111111; border-radius: 8px;
-    box-shadow: 3px 3px 0 #111111;
+    background: #1A1E2E; color: #F8FAFC; border: 2.5px solid #000000; border-radius: 8px;
+    box-shadow: 3px 3px 0 #000000;
   }
   .q-item { margin-bottom: 12px; }
-  .q-item label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .q-item label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; color: #E2E8F0; }
   .q-row { display: flex; gap: 8px; }
   .q-row input { flex: 1; }
 """
@@ -768,19 +1109,20 @@ def render_home(flash_msg: str = "", flash_ok: bool = True) -> bytes:
             else '<span class="pill pill-ice"><i class="fi fi-br-snowflake"></i> FROZEN</span>'
         )
         cards.append(f"""
-        <div class="nb-card cat-card">
+        <div class="nb-card cat-card mod-{mod_key}">
           <div class="cat-strip" style="background:{mod['accent']};">
+            {CARD_FX_HTML.get(mod_key, '')}
             <span class="cat-icon"><i class="fi {mod['icon']}"></i></span>
             {status_pill}
           </div>
           <div class="cat-body">
             <div>
               <h3>{html.escape(mod['title'])}</h3>
-              <p class="cat-desc">{html.escape(mod['short'])} &mdash; <b>{len(cids)} Lab</b></p>
+              <p class="cat-desc">{html.escape(mod['short'])} &mdash; <b style="color:#E2E8F0;">{len(cids)} Lab</b></p>
             </div>
             <div class="cat-foot">
-              <span style="font-weight:800; font-size:0.86rem;">{done_cnt}/{len(cids)} Solved</span>
-              <a class="nb-btn nb-btn-sm nb-btn-dark" href="/lab/{mod_key}">Masuk Lab &rarr;</a>
+              <span style="font-weight:800; font-size:0.86rem; color:#CBD5E1;">{done_cnt}/{len(cids)} Solved</span>
+              <a class="nb-btn nb-btn-sm nb-btn-yellow" href="/lab/{mod_key}">Masuk Lab &rarr;</a>
             </div>
           </div>
         </div>""")
@@ -788,17 +1130,17 @@ def render_home(flash_msg: str = "", flash_ok: bool = True) -> bytes:
     body = f"""
     <div class="nb-card stats-box">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-        <strong>PROGRES ARENA ({pct}%)</strong>
+        <strong style="letter-spacing:0.6px;">PROGRES ARENA ({pct}%)</strong>
         <form method="POST" action="/reset" onsubmit="return confirm('Reset semua progres flag & audit?')">
           <input type="hidden" name="redirect" value="/">
           <button type="submit" class="nb-btn nb-btn-sm"><i class="fi fi-br-rotate-left"></i> Reset Skor</button>
         </form>
       </div>
       <div class="pbar-wrap"><div class="pbar-fill" style="width:{pct}%;"></div></div>
-      <div style="font-size:0.84rem; color:#475569; display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+      <div style="font-size:0.84rem; color:#94A3B8; display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
         <span><i class="fi fi-br-terminal"></i> Kali Linux Target IP: <code>{html.escape(kali_ip)}</code></span>
         <span><i class="fi fi-br-flag"></i> Format Flag: <code>SCL{{...}}</code></span>
-        <span><i class="fi fi-br-snowflake"></i> Pilih kategori di bawah lalu klik <b>Start Lab</b> untuk membuka akses.</span>
+        <span><i class="fi fi-br-snowflake"></i> Pilih kategori di bawah lalu klik <b style="color:#F8FAFC;">Start Lab</b> untuk menghancurkan es.</span>
       </div>
     </div>
 
@@ -929,16 +1271,17 @@ def render_category(mod_key: str, flash_msg: str = "", flash_ok: bool = True, hr
     if not running:
         blur_cls = "frozen-blur"
         ice_overlay = f"""
-        <div class="ice-overlay">
+        <div class="ice-overlay" id="iceOverlay">
+          {ICE_CRACKS_SVG}
           <div class="ice-box">
             <div class="ice-icon"><i class="fi fi-br-snowflake"></i><i class="fi fi-br-lock"></i></div>
             <h3>LAB TERKUNCI ES (FROZEN)</h3>
-            <p>Engine <b>{html.escape(eng['label'])}</b> belum dinyalakan. Klik tombol di bawah untuk mencairkan es dan membuka seluruh challenge di kategori ini!</p>
-            <form method="POST" action="/engine">
+            <p>Engine <b style="color:#E0F2FE;">{html.escape(eng['label'])}</b> masih dibekukan. Nyalakan lab untuk memecahkan kristal es dan membuka seluruh target di kategori ini!</p>
+            <form method="POST" action="/engine" onsubmit="document.getElementById('iceOverlay').classList.add('shattering')">
               <input type="hidden" name="redirect" value="/lab/{mod_key}">
               <input type="hidden" name="key" value="{mod_key}">
               <input type="hidden" name="action" value="start">
-              <button type="submit" class="nb-btn nb-btn-blue"><i class="fi fi-br-bolt"></i> Start Lab &amp; Cairkan Es</button>
+              <button type="submit" class="nb-btn nb-btn-blue"><i class="fi fi-br-bolt"></i> Start Lab &amp; Hancurkan Es</button>
             </form>
           </div>
         </div>"""
@@ -948,20 +1291,21 @@ def render_category(mod_key: str, flash_msg: str = "", flash_ok: bool = True, hr
       <a class="nb-btn nb-btn-sm" href="/">&larr; Kembali ke Semua Kategori</a>
     </div>
 
-    <div class="nb-card" style="overflow:hidden; margin-bottom:20px;">
-      <div style="background:{mod['accent']}; border-bottom:3px solid #111; padding:18px 22px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-        <h1 style="margin:0; font-size:1.55rem; font-weight:900; display:flex; align-items:center; gap:10px;"><i class="fi {mod['icon']}"></i> {html.escape(mod['title'])}</h1>
+    <div class="nb-card mod-{mod_key}" style="overflow:hidden; margin-bottom:20px;">
+      <div class="cat-strip" style="min-height:74px; padding:18px 22px;">
+        {CARD_FX_HTML.get(mod_key, '')}
+        <h1 style="margin:0; font-size:1.5rem; font-weight:900; display:flex; align-items:center; gap:12px; color:#FFFFFF; text-shadow:2px 2px 0 #000;"><span class="cat-icon"><i class="fi {mod['icon']}"></i></span> {html.escape(mod['title'])}</h1>
         {status_pill}
       </div>
       <div style="padding:18px 22px;">
-        <p style="margin:0; line-height:1.65; color:#1E293B;">{html.escape(mod['story'])}</p>
+        <p style="margin:0; line-height:1.65; color:#CBD5E1;">{html.escape(mod['story'])}</p>
       </div>
     </div>
 
     <div class="nb-card engine-panel">
       <div>
-        <div style="font-weight:800;">Engine Control: {html.escape(eng['label'])}</div>
-        <div style="font-size:0.84rem; color:#475569; margin-top:4px;"><i class="fi fi-br-terminal"></i> Kali Linux Target: <code>{html.escape(kali_cmd)}</code></div>
+        <div style="font-weight:800; color:#FFFFFF;">Engine Control: {html.escape(eng['label'])}</div>
+        <div style="font-size:0.84rem; color:#94A3B8; margin-top:4px;"><i class="fi fi-br-terminal"></i> Kali Linux Target: <code>{html.escape(kali_cmd)}</code></div>
       </div>
       <form method="POST" action="/engine" class="inline-form">
         <input type="hidden" name="redirect" value="/lab/{mod_key}">
@@ -1008,16 +1352,17 @@ def render_challenge(cid: str, flash_msg: str = "", flash_ok: bool = True) -> by
         <div style="margin-bottom:14px;">
           <a class="nb-btn nb-btn-sm" href="/lab/{mod_key}">&larr; Kembali ke {html.escape(mod['title'])}</a>
         </div>
-        <div class="ice-overlay" style="position:relative; min-height:340px;">
+        <div class="ice-overlay" id="iceOverlay" style="position:relative; min-height:380px;">
+          {ICE_CRACKS_SVG}
           <div class="ice-box">
             <div class="ice-icon"><i class="fi fi-br-snowflake"></i><i class="fi fi-br-lock"></i></div>
             <h3>MISI {cid} MASIH TERKUNCI ES</h3>
-            <p>Nyalakan <b>{html.escape(eng['label'])}</b> terlebih dahulu sebelum mengakses target atau mengunduh file misi ini.</p>
-            <form method="POST" action="/engine">
+            <p>Nyalakan <b style="color:#E0F2FE;">{html.escape(eng['label'])}</b> terlebih dahulu sebelum mengakses target atau mengunduh file misi ini.</p>
+            <form method="POST" action="/engine" onsubmit="document.getElementById('iceOverlay').classList.add('shattering')">
               <input type="hidden" name="redirect" value="/challenge/{cid}">
               <input type="hidden" name="key" value="{mod_key}">
               <input type="hidden" name="action" value="start">
-              <button type="submit" class="nb-btn nb-btn-blue"><i class="fi fi-br-bolt"></i> Start Lab &amp; Buka Misi</button>
+              <button type="submit" class="nb-btn nb-btn-blue"><i class="fi fi-br-bolt"></i> Start Lab &amp; Hancurkan Es</button>
             </form>
           </div>
         </div>"""
@@ -1058,11 +1403,12 @@ def render_challenge(cid: str, flash_msg: str = "", flash_ok: bool = True) -> by
       <a class="nb-btn nb-btn-sm" href="/"><i class="fi fi-br-home"></i> Semua Kategori</a>
     </div>
 
-    <div class="nb-card" style="overflow:hidden; margin-bottom:20px;">
-      <div style="background:{mod['accent']}; border-bottom:3px solid #111; padding:18px 24px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+    <div class="nb-card mod-{mod_key}" style="overflow:hidden; margin-bottom:20px;">
+      <div class="cat-strip" style="min-height:84px; padding:18px 24px;">
+        {CARD_FX_HTML.get(mod_key, '')}
         <div>
-          <span style="font-family:'JetBrains Mono',monospace; font-weight:900; font-size:0.9rem;">{cid} &bull; {html.escape(mod['title'].upper())}</span>
-          <h1 style="margin:4px 0 0; font-size:1.5rem; font-weight:900;">{html.escape(title)}</h1>
+          <span style="font-family:'JetBrains Mono',monospace; font-weight:900; font-size:0.86rem; color:#E2E8F0; text-shadow:1px 1px 0 #000;">{cid} &bull; {html.escape(mod['title'].upper())}</span>
+          <h1 style="margin:4px 0 0; font-size:1.5rem; font-weight:900; color:#FFFFFF; text-shadow:2px 2px 0 #000;">{html.escape(title)}</h1>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
           <span class="pill {diff_cls}">{meta['diff']}</span>
@@ -1072,17 +1418,17 @@ def render_challenge(cid: str, flash_msg: str = "", flash_ok: bool = True) -> by
       </div>
 
       <div class="story-card" style="margin-bottom:0;">
-        <div style="font-weight:800; font-size:0.82rem; color:#64748B; letter-spacing:0.6px; text-transform:uppercase;">Mission Briefing</div>
+        <div style="font-weight:800; font-size:0.82rem; color:#94A3B8; letter-spacing:0.6px; text-transform:uppercase;">Mission Briefing</div>
         <p class="story-text">{html.escape(meta['story'])}</p>
-        <div style="background:#FFFBEB; border:2px solid #111; border-radius:8px; padding:10px 14px; font-size:0.86rem; margin-bottom:20px; display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
-          <span><i class="fi fi-br-flag"></i> <b>Format Flag:</b> <code>SCL{{...}}</code></span>
-          <span><i class="fi fi-br-terminal"></i> <b>Target Kali:</b> <code>{html.escape(eng['kali_hint'].format(ip=target_ip, port=eng['port']))}</code></span>
+        <div style="background:#0B0E17; border:2px solid #334155; border-radius:8px; padding:12px 16px; font-size:0.86rem; margin-bottom:20px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; color:#E2E8F0;">
+          <span><i class="fi fi-br-flag" style="color:#FFE600;"></i> <b>Format Flag:</b> <code>SCL{{...}}</code></span>
+          <span><i class="fi fi-br-terminal" style="color:#00FF87;"></i> <b>Target Kali:</b> <code>{html.escape(eng['kali_hint'].format(ip=target_ip, port=eng['port']))}</code></span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:24px;">
           {''.join(actions)}
         </div>
-        <div style="border-top:2.5px dashed #CBD5E1; padding-top:20px;">
-          <div style="font-weight:800; margin-bottom:10px;">VERIFIKASI FLAG</div>
+        <div style="border-top:2.5px dashed #262C3F; padding-top:20px;">
+          <div style="font-weight:800; margin-bottom:10px; color:#FFFFFF;">VERIFIKASI FLAG</div>
           {submit_block}
         </div>
       </div>
