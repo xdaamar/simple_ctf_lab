@@ -91,16 +91,26 @@
   <img src="assets/screenshots/01_cmd_startup.png" width="80%" alt="SCL Arena Colored Console Startup">
 </div>
 
-### Command Center &amp; Frozen Access Control
+### Command Center, Elemental Cards &amp; Cracking Ice Lock
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/screenshots/02_dashboard_home.png" width="100%" alt="SCL Arena Neo-Brutalism Dashboard Home">
-      <br><sub><strong>Neo-Brutalism Home Dashboard</strong> — Progress bar &amp; 6 compact category cards</sub>
+      <img src="assets/screenshots/02_dashboard_home.png" width="100%" alt="SCL Arena Dark Cyber Neo-Brutalism Home">
+      <br><sub><strong>Dark Cyber Command Center</strong> — 6 category cards with unique live elemental FX (fire, ice, desert wind, glitch, radar, blast)</sub>
     </td>
     <td width="50%" align="center">
-      <img src="assets/screenshots/03_lab_frozen_lock.png" width="100%" alt="SCL Arena Frozen Lab Ice Lock">
-      <br><sub><strong>Ice / Frozen Lock Overlay</strong> — Challenges remain sealed until Start Lab is clicked</sub>
+      <img src="assets/screenshots/03_lab_frozen_lock.png" width="100%" alt="SCL Arena Animated Cracking Ice Lock">
+      <br><sub><strong>Animated Cracking Ice Lock</strong> — Spiderweb frost cracks &amp; floating shards seal challenges until Start Lab is clicked</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/07_lab_unlocked.png" width="100%" alt="SCL Arena Unlocked Challenge Grid">
+      <br><sub><strong>Unlocked Lab Workspace</strong> — Compact challenge card grid with live engine control &amp; Kali Linux target hints</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/08_challenge_briefing.png" width="100%" alt="SCL Arena Mission Briefing Page">
+      <br><sub><strong>CTF Mission Briefing</strong> — Dedicated story page, target launcher, flag format reminder &amp; SHA-256 verifier</sub>
     </td>
   </tr>
 </table>
