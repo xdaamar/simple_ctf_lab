@@ -368,13 +368,13 @@ def print_startup_banner(port: int):
 
     kali_ip = get_primary_kali_target()
     print(ascii_logo)
-    print(f"  {YELLOW}{BOLD}⚡ SIMPLE CTF LAB — Portable Pentest & Cyber Security Arena{RESET}")
-    print(f"  {MAGENTA}👤 Author  :{RESET} {WHITE}{BOLD}@xdaamar{RESET}  {DIM}(https://github.com/xdaamar/simple_ctf_lab){RESET}")
-    print(f"  {CYAN}🚩 Format  :{RESET} {YELLOW}{BOLD}SCL{{...}}{RESET}  {DIM}|  31 Challenges across 6 Categories{RESET}")
+    print(f"  {YELLOW}{BOLD}[+] SIMPLE CTF LAB — Portable Pentest & Cyber Security Arena{RESET}")
+    print(f"  {MAGENTA}[*] Author  :{RESET} {WHITE}{BOLD}@xdaamar{RESET}  {DIM}(https://github.com/xdaamar/simple_ctf_lab){RESET}")
+    print(f"  {CYAN}[*] Format  :{RESET} {YELLOW}{BOLD}SCL{{...}}{RESET}  {DIM}|  31 Challenges across 6 Categories{RESET}")
     print(f"  {DIM}{'─' * 74}{RESET}")
-    print(f"  {GREEN}✔ Dashboard Local :{RESET} {WHITE}{BOLD}http://127.0.0.1:{port}{RESET}")
-    print(f"  {GREEN}🌐 Kali / Network  :{RESET} {WHITE}{BOLD}http://{kali_ip}:{port}{RESET}")
-    print(f"  {DIM}🛡 Tekan Ctrl+C untuk menghentikan dashboard & semua engine lab.{RESET}\n")
+    print(f"  {GREEN}[OK] Dashboard Local :{RESET} {WHITE}{BOLD}http://127.0.0.1:{port}{RESET}")
+    print(f"  {GREEN}[OK] Kali / Network  :{RESET} {WHITE}{BOLD}http://{kali_ip}:{port}{RESET}")
+    print(f"  {DIM}[i]  Tekan Ctrl+C untuk menghentikan dashboard & semua engine lab.{RESET}\n")
 
 
 def get_host_ips() -> list[str]:

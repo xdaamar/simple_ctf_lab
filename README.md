@@ -1,133 +1,221 @@
 <div align="center">
 
-# ⚡ SCL ARENA — Simple CTF Lab
+<pre>
+   ███████╗ ██████╗██╗          █████╗ ██████╗ ███████╗███╗   ██╗ █████╗
+   ██╔════╝██╔════╝██║         ██╔══██╗██╔══██╗██╔════╝████╗  ██║██╔══██╗
+   ███████╗██║     ██║         ███████║██████╔╝█████╗  ██╔██╗ ██║███████║
+   ╚════██║██║     ██║         ██╔══██║██╔══██╗██╔══╝  ██║╚██╗██║██╔══██║
+   ███████║╚██████╗███████╗    ██║  ██║██║  ██║███████╗██║ ╚████║██║  ██║
+   ╚══════╝ ╚═════╝╚══════╝    ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝
+</pre>
 
-**Zero-Dependency Portable CTF & Pentest Training Arena**  
-*31 Hands-On Challenges • 6 Cyber Security Categories • Neo-Brutalism Dashboard • 12 Standalone Realistic Web Targets*
+<h3>Portable Cyber Security, CTF &amp; Penetration Testing Arena</h3>
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Dependencies](https://img.shields.io/badge/Dependencies-ZERO-34D399?style=for-the-badge)](https://github.com/xdaamar/simple_ctf_lab)
-[![Challenges](https://img.shields.io/badge/Challenges-31_Labs-FFE600?style=for-the-badge&labelColor=111111)](https://github.com/xdaamar/simple_ctf_lab)
-[![OWASP](https://img.shields.io/badge/Web-OWASP_Top_10-FF6B6B?style=for-the-badge)](https://owasp.org/www-project-top-ten/)
-[![Platform](https://img.shields.io/badge/OS-Windows_%7C_Linux_%7C_Kali-38BDF8?style=for-the-badge)](https://github.com/xdaamar/simple_ctf_lab)
+<p>
+  <strong>31 Hands-On Challenges</strong> &bull;
+  <strong>6 Security Domains</strong> &bull;
+  <strong>Zero External Dependencies</strong> &bull;
+  <strong>Neo-Brutalism Command Center</strong>
+</p>
 
-> 🚩 **Flag Format:** Semua tantangan menggunakan format **`SCL{...}`**
+<p>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.8+"></a>
+  <img src="https://img.shields.io/badge/Dependencies-ZERO-34D399?style=for-the-badge&labelColor=111111" alt="Zero Dependencies">
+  <img src="https://img.shields.io/badge/Challenges-31_Labs-FFE600?style=for-the-badge&labelColor=111111" alt="31 Labs">
+  <img src="https://img.shields.io/badge/Web-OWASP_Top_10-FF6B6B?style=for-the-badge&labelColor=111111" alt="OWASP Top 10">
+  <img src="https://img.shields.io/badge/OS-Windows_%7C_Linux_%7C_Kali-38BDF8?style=for-the-badge&labelColor=111111" alt="Cross-Platform">
+</p>
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="assets/icons/flag.png" width="20" height="20" align="absmiddle" alt="Flag Icon">&nbsp;
+      <strong>Standard Flag Format:</strong> <code>SCL{...}</code> &nbsp;|&nbsp;
+      <img src="assets/icons/terminal.png" width="20" height="20" align="absmiddle" alt="Author Icon">&nbsp;
+      <strong>Author:</strong> <a href="https://github.com/xdaamar"><code>@xdaamar</code></a>
+    </td>
+  </tr>
+</table>
 
 </div>
 
 ---
 
-## ✨ Fitur Unggulan
+## <img src="assets/icons/bolt.png" width="24" height="24" align="absmiddle" alt="Overview"> System Architecture
 
-- **🎨 Neo-Brutalism Command Center (`lab_dashboard.py`)**  
-  Dashboard modern dengan kartu kategori ringkas, halaman khusus tiap kategori & detail misi bergaya CTF sungguhan, serta **Ice/Frozen Lock Overlay** (challenge terkunci di balik efek es buram sebelum engine lab dinyalakan).
-- **🌐 12 Target Website Mandiri & Realistis**  
-  Setiap tantangan Web Exploitation berdiri sebagai aplikasi web terpisah dengan identitas, layout, dan tema **Light & Dark Mode** yang berbeda (NovaBank, EduGrade, DocuVault, TechGear, NetPulse, VaultKey, WishBoard, CertiGen, LinkSnap, dll.) — **tanpa** navbar lintas-soal!
-- **⚡ Pure Python 3 (Zero External Dependencies)**  
-  Tidak perlu `pip install`, Docker wajib, atau konfigurasi rumit. Jalan instan di Windows, Linux, dan Kali Linux.
-- **🔗 Multi-Engine Independent Networking**  
-  Tiap kategori lab berjalan sebagai engine terpisah dengan port sendiri (`:8081`–`:8086`) dan default bind `0.0.0.0`, sehingga kamu bisa menjalankan lab di Host Windows dan menyerang langsung dari VM **Kali Linux**.
-- **📚 Lengkap dengan 31 Catatan PoC Edukatif (`poc/`)**  
-  Setiap soal disertai penjelasan singkat *kenapa teknik ini dipakai* dan *arti tiap command/flag*.
+**SCL Arena** is engineered as a lightweight, self-contained penetration testing laboratory built entirely with the **Python 3 standard library**. A single **Neo-Brutalism Command Center** (`lab_dashboard.py` on port `:8000`) orchestrates **six isolated challenge engines** (`:8081` through `:8086`). Each lab remains sealed behind an **Ice / Frozen Lock** until explicitly started, allowing learners to host the entire arena on Windows or Linux while attacking target ports cleanly from a **Kali Linux VM** or local web browser.
+
+<div align="center">
+  <img src="assets/architecture_diagram.jpg" width="94%" alt="SCL Arena Technical Architecture Diagram">
+  <br>
+  <sub><em>End-to-end orchestration from Attacker Workstation (Browser &amp; Kali Linux) through the SCL Arena Command Center to 6 Independent Lab Engines.</em></sub>
+</div>
 
 ---
 
-## 🖥️ Preview Tampilan
+## <img src="assets/icons/rocket.png" width="24" height="24" align="absmiddle" alt="Features"> Core Highlights
 
-> *(Tips: Tambahkan screenshot dashboard Neo-Brutalism, Ice Lock, dan target web Anda di folder `assets/` lalu ganti link di bawah ini)*
-
-| Neo-Brutalism Dashboard | Ice / Frozen Lab Lock | Standalone Web Targets |
-| :---: | :---: | :---: |
-| *Screenshot Home Dashboard* | *Screenshot Frozen Overlay* | *Screenshot NovaBank / VaultKey* |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/icons/snowflake.png" width="20" height="20" align="absmiddle" alt="Ice Lock">&nbsp;
+      <strong>Ice / Frozen Lab Lock System</strong><br>
+      Every category page stays visually frozen behind a blurred frost overlay until the user starts its dedicated lab engine—preventing accidental spoilers and mimicking real CTF instance deployment.
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/icons/globe.png" width="20" height="20" align="absmiddle" alt="Standalone Web">&nbsp;
+      <strong>12 Standalone Realistic Web Targets</strong><br>
+      No shared navigation bar across challenges. Each vulnerability lives inside an independent, realistic light-mode or dark-mode web application (banking portal, cloud drive, NOC monitor, API gateway, certificate engine).
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/icons/terminal.png" width="20" height="20" align="absmiddle" alt="Multi-Engine">&nbsp;
+      <strong>Multi-Engine Network Isolation</strong><br>
+      Each security domain binds independently (default <code>0.0.0.0</code>) with configurable IP and port settings—ready out of the box for Host-to-Kali VM network labs.
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/icons/folder.png" width="20" height="20" align="absmiddle" alt="PoC Notes">&nbsp;
+      <strong>31 Concise Study PoCs &amp; SHA-256 Verifier</strong><br>
+      Flag validation uses hashed SHA-256 digests so answers never leak in plaintext inside the verifier, paired with 31 structured educational writeups in <code>poc/</code>.
+    </td>
+  </tr>
+</table>
 
 ---
 
-## ⚡ 1-Click Quick Start (Windows & Linux)
+## <img src="assets/icons/search.png" width="24" height="24" align="absmiddle" alt="Preview"> Interface &amp; Target Preview
 
-### 🪟 Windows (1x Double-Click!)
-1. Clone atau download ZIP repository ini:
+### Startup Console (Colored ASCII Banner)
+<div align="center">
+  <img src="assets/screenshots/01_cmd_startup.png" width="80%" alt="SCL Arena Colored Console Startup">
+</div>
+
+### Command Center &amp; Frozen Access Control
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/02_dashboard_home.png" width="100%" alt="SCL Arena Neo-Brutalism Dashboard Home">
+      <br><sub><strong>Neo-Brutalism Home Dashboard</strong> — Progress bar &amp; 6 compact category cards</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/03_lab_frozen_lock.png" width="100%" alt="SCL Arena Frozen Lab Ice Lock">
+      <br><sub><strong>Ice / Frozen Lock Overlay</strong> — Challenges remain sealed until Start Lab is clicked</sub>
+    </td>
+  </tr>
+</table>
+
+### Realistic Standalone Web Targets (Light &amp; Dark Themes)
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/04_web_novabank.png" width="100%" alt="WEB-01 NovaBank Corporate Portal">
+      <br><sub><strong>WEB-01: NovaBank Corporate Portal</strong> — Light Mode SQL Injection Target</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/05_web_vaultkey.png" width="100%" alt="WEB-08 VaultKey JWT API Gateway">
+      <br><sub><strong>WEB-08: VaultKey API Gateway</strong> — Dark Mode JWT Token Sandbox</sub>
+    </td>
+  </tr>
+</table>
+
+<div align="center">
+  <img src="assets/screenshots/06_web_certigen.png" width="70%" alt="WEB-10 CertiGen Official Certificate SSTI">
+  <br><sub><strong>WEB-10: CertiGen Official Certificate</strong> — Formal Light Mode Server-Side Template Injection Target</sub>
+</div>
+
+---
+
+## <img src="assets/icons/check.png" width="24" height="24" align="absmiddle" alt="Setup"> 1-Click Installation &amp; Setup
+
+Only **Python 3.8+** is required. No `pip install` or virtual environment setup is needed.
+
+### Windows (1-Click Launcher)
+1. Clone this repository or download the ZIP archive:
    ```cmd
    git clone https://github.com/xdaamar/simple_ctf_lab.git
    cd simple_ctf_lab
    ```
-2. **Double-click file [`setup_windows.bat`](setup_windows.bat)**  
-   Script akan otomatis mengecek Python 3, men-generate aset Forensics & Crypto, menampilkan banner console berwarna, dan membuka browser ke **`http://127.0.0.1:8000`**.
+2. Double-click **`setup_windows.bat`**.  
+   The launcher verifies Python 3, generates fresh Forensics and Cryptography artifacts, displays the colored ASCII console, and opens **`http://127.0.0.1:8000`** automatically.
 
-### 🐧 Linux / Kali Linux (1 Perintah!)
+### Linux / Kali Linux (1-Command Setup)
 ```bash
 git clone https://github.com/xdaamar/simple_ctf_lab.git
 cd simple_ctf_lab
 chmod +x setup_linux.sh && ./setup_linux.sh
 ```
 
-### 🛠️ Menjalankan Manual (Opsional)
+### Manual CLI Launch Options
 ```bash
-python3 lab_dashboard.py           # Jalankan Dashboard + buka browser otomatis
-python3 lab_dashboard.py --no-browser  # Tanpa auto-open browser
-python3 check_flag.py              # Mode scoreboard & submit flag via CLI
+python3 lab_dashboard.py               # Start dashboard + auto-open browser
+python3 lab_dashboard.py --no-browser  # Start headless without opening browser
+python3 check_flag.py                  # Interactive CLI scoreboard & flag verifier
 ```
 
 ---
 
-## 🎯 Daftar 31 Tantangan (6 Kategori)
+## <img src="assets/icons/flag.png" width="24" height="24" align="absmiddle" alt="Challenges"> Challenge Matrix (31 Labs)
 
-| # | Kategori | Port | Jumlah | Materi & Kerentanan yang Dilatih |
-| :-: | :--- | :-: | :-: | :--- |
-| 1 | **Web Exploitation** (`01_web_exploitation/`) | `:8081` | **12** | SQLi Login Bypass, IDOR, Path Traversal, Weak Cookie Base64, Recon `/robots.txt`, UNION SQLi, OS Command Injection, JWT `alg=none` & Weak Secret, Reflected XSS, SSTI, SSRF, Broken Access Control |
-| 2 | **Digital Forensics** (`02_forensics/`) | `:8082` | **6** | PNG Metadata (`tEXt`), File Carving ZIP-in-PNG (`binwalk`), HTTP Access Log Analysis, Corrupted PNG Magic Bytes, PCAP Wireshark/tshark, Raw USB Disk Carving |
-| 3 | **Cryptography** (`03_crypto/`) | `:8083` | **7** | Base64 + ROT13, Single-Byte XOR Bruteforce, MD5 Wordlist Cracking, Mini RSA, RSA Small Exponent (`e=3`), RSA Fermat Factorization, RSA Unbalanced (Pollard's Rho) |
-| 4 | **Reverse Engineering** (`04_re_misc/`) | `:8084` | **2** | Serial Key Constraint Analysis (`vault_check.py`), Reversing Multi-Step Encoder Logic (`decoder_mystery.py`) |
-| 5 | **Linux Hardening** (`05_hardening/`) | `:8085` | **1** | Blue Team Server Audit 1/1 (`sshd_config`, `sudoers`, `crontab`, `ufw`, `/etc/passwd` UID 0) + Optional Docker Lab |
-| 6 | **Binary Exploitation (PWN)** (`06_pwn/`) | `:8086` | **3** | Stack Buffer Overflow (Overwrite `is_admin`), 32-bit Integer Overflow, Format String Stack Leak (`%p`/`%s`) |
+> All flags follow the unified format **`SCL{...}`**.
+
+| Domain | Port | Labs | Included Techniques &amp; Vulnerabilities |
+| :--- | :---: | :---: | :--- |
+| <img src="assets/icons/globe.png" width="18" height="18" align="absmiddle"> **Web Exploitation** | `:8081` | **12** | SQLi Login Bypass, IDOR, Path Traversal / LFI, Weak Base64 Cookie, `/robots.txt` Recon, UNION SQLi, OS Command Injection, JWT `alg=none` &amp; Weak Secret, Reflected XSS, SSTI, SSRF, Broken Access Control |
+| <img src="assets/icons/search.png" width="18" height="18" align="absmiddle"> **Digital Forensics** | `:8082` | **6** | PNG `tEXt` Metadata, File Carving ZIP-in-PNG (`binwalk`), HTTP Access Log Analysis, Corrupted PNG Magic Bytes, PCAP Packet Analysis (`tshark`/Wireshark), Raw Disk Image Carving |
+| <img src="assets/icons/key.png" width="18" height="18" align="absmiddle"> **Cryptography** | `:8083` | **7** | Base64 + ROT13, Single-Byte XOR Bruteforce, MD5 Wordlist Cracking, Mini RSA, RSA Small Exponent (`e=3`), RSA Fermat Factorization, RSA Unbalanced (Pollard's Rho) |
+| <img src="assets/icons/settings.png" width="18" height="18" align="absmiddle"> **Reverse Engineering** | `:8084` | **2** | Serial Key Constraint Analysis (`vault_check.py`), Multi-Step Encoder Reversal (`decoder_mystery.py`) |
+| <img src="assets/icons/shield.png" width="18" height="18" align="absmiddle"> **Linux Hardening** | `:8085` | **1** | 1-by-1 Interactive Server Config Audit (`sshd_config`, `sudoers`, `crontab`, `ufw`, `/etc/passwd` UID 0) + Optional Docker Container |
+| <img src="assets/icons/bug.png" width="18" height="18" align="absmiddle"> **Binary Exploitation** | `:8086` | **3** | Stack Buffer Overflow (Variable Overwrite), 32-bit Integer Overflow, Format String Stack Leak (`%p` / `%s`) |
 
 ---
 
-## 🐉 Menyerang dari VM Kali Linux (Host-Only / Bridged)
+## <img src="assets/icons/terminal.png" width="24" height="24" align="absmiddle" alt="Kali Workflow"> Attacking from a Kali Linux VM
 
-1. Jalankan **SCL Arena** di Host Windows/Linux Anda.
-2. Lihat IP Host yang otomatis terdeteksi di console startup atau di Dashboard (contoh: `192.168.56.1`).
-3. Masuk ke kategori lab di Dashboard lalu klik **▶ Start Lab** untuk mencairkan akses.
-4. Dari terminal Kali Linux, langsung serang target sesuai port kategori:
+1. Start **SCL Arena** on your Host machine and check the detected network IP (for example `192.168.56.1`).
+2. Open a category in the Dashboard and click **Start Lab** to thaw the Ice Lock and launch that module's engine.
+3. Run standard pentesting tools from Kali Linux against the active port:
    ```bash
    # Web Exploitation (:8081)
    curl -s http://192.168.56.1:8081/robots.txt
    ffuf -u "http://192.168.56.1:8081/profile?id=FUZZ" -w <(seq 1 120) -fr "Data tidak ditemukan"
 
-   # Forensics Artifact (:8082)
+   # Digital Forensics Artifact Server (:8082)
    wget http://192.168.56.1:8082/capture_scl.pcap
+   tshark -r capture_scl.pcap -Y "http"
 
-   # Crypto (:8083), Hardening (:8085), PWN (:8086)
+   # TCP Services — Crypto (:8083), Hardening (:8085), PWN (:8086)
    nc 192.168.56.1 8083
    nc 192.168.56.1 8086
    ```
 
 ---
 
-## 📂 Struktur Repository
+## <img src="assets/icons/folder.png" width="24" height="24" align="absmiddle" alt="Structure"> Repository Structure
 
 ```text
 simple_ctf_lab/
-├── lab_dashboard.py        # Neo-Brutalism Command Center + Multi-Engine Manager
-├── check_flag.py           # Verifikasi SHA-256 Flag (Format: SCL{...})
-├── setup_windows.bat       # 1-Click Setup & Launcher (Windows)
-├── setup_linux.sh          # 1-Click Setup & Launcher (Linux/Kali)
+├── lab_dashboard.py        # Neo-Brutalism Command Center, Ice Lock & Engine Manager
+├── check_flag.py           # SHA-256 Flag Verifier (Format: SCL{...})
+├── setup_windows.bat       # 1-Click Setup & Launcher for Windows
+├── setup_linux.sh          # 1-Click Setup & Launcher for Linux / Kali
+├── assets/                 # Architecture Diagram, Screenshots & Flaticon UI Icons
 ├── 01_web_exploitation/    # 12 Standalone Realistic Web Targets (OWASP Top 10)
 ├── 02_forensics/           # Artifact Generator & HTTP Download Server
 ├── 03_crypto/              # Crypto Generator, Wordlist & TCP Server
-├── 04_re_misc/             # Reverse Engineering Challenges & Server
+├── 04_re_misc/             # Reverse Engineering Scripts & Artifact Server
 ├── 05_hardening/           # Server Configs, TCP Audit & Optional Docker Lab
 ├── 06_pwn/                 # C Source Reference & Interactive PWN TCP Server
-└── poc/                    # 31 Catatan PoC Ringkas Terkelompok per Kategori
+└── poc/                    # 31 Concise Educational PoCs Grouped by Category
 ```
 
 ---
 
-## ⚠️ Educational Disclaimer
+## <img src="assets/icons/lock.png" width="24" height="24" align="absmiddle" alt="Disclaimer"> Legal &amp; Educational Disclaimer
 
-Proyek ini dibuat **khusus untuk tujuan edukasi, latihan CTF, dan pembelajaran keamanan siber secara legal** di lingkungan lokal Anda sendiri. Jangan pernah menguji teknik eksploitasi pada sistem milik pihak lain tanpa izin tertulis.
-
----
+This project is designed strictly for **authorized cybersecurity education, CTF preparation, and local penetration testing practice**. Never test exploitation techniques against systems or networks without explicit written authorization.
 
 <div align="center">
-  Built with ⚡ by <a href="https://github.com/xdaamar"><b>@xdaamar</b></a>
+  <br>
+  <sub>Icons styled from Flaticon Uicons &bull; Crafted by <a href="https://github.com/xdaamar"><strong>@xdaamar</strong></a></sub>
 </div>
